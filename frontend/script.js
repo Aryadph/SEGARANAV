@@ -1,4 +1,4 @@
-// Dataset 3 Kategori Studi Kasus Gunung Api (Pulau, Darat Pesisir, & Bawah Laut)
+// Dataset 3 Kategori Studi Kasus Gunung Api dengan Multi-Alternatif & Titik Safe Anchorage
 const VOLCANO_DATA = {
   "anak-krakatau": {
     id: "anak-krakatau",
@@ -12,12 +12,15 @@ const VOLCANO_DATA = {
     defaultLevel: 3,
     defaultDir: 75,
     defaultReach: 22,
+    safeAnchorage: {
+      name: "Labuh Jangkar Lindung Teluk Lampung / Bojonegara",
+      coords: [-5.7850, 105.9850]
+    },
     corridors: [
       {
         id: "merak-bakauheni",
         name: "Koridor Feri Merak – Bakauheni",
         type: "Jalur Penyeberangan Utama (LineString)",
-        rerouteClass: "Koridor Sekunder Terpetakan (TSS Utara)",
         geometryType: "Line",
         coords: [
           [-5.9320, 105.9980],
@@ -25,36 +28,62 @@ const VOLCANO_DATA = {
           [-5.8780, 105.6900],
           [-5.8650, 105.7520]
         ],
-        reroute: [
-          [-5.9320, 105.9980],
-          [-5.8350, 105.9350],
-          [-5.8150, 105.8100],
-          [-5.8650, 105.7520]
+        reroutes: [
+          {
+            label: "Koridor Sekunder Terpetakan (TSS Utara)",
+            coords: [
+              [-5.9320, 105.9980],
+              [-5.8350, 105.9350],
+              [-5.8150, 105.8100],
+              [-5.8650, 105.7520]
+            ]
+          },
+          {
+            label: "Koridor Cadangan Lintas Dalam Teluk",
+            coords: [
+              [-5.9320, 105.9980],
+              [-5.7750, 105.9650],
+              [-5.7550, 105.8250],
+              [-5.8650, 105.7520]
+            ]
+          }
         ]
       },
       {
         id: "sebesi-cilegon",
         name: "Jalur Logistik P. Sebesi – Cilegon",
         type: "Kapal Logistik Antar-Pulau (LineString)",
-        rerouteClass: "Koridor Sekunder Terpetakan (Lintas Utara)",
         geometryType: "Line",
         coords: [
           [-5.9520, 105.5050],
           [-6.0120, 105.6750],
           [-6.0200, 105.9550]
         ],
-        reroute: [
-          [-5.9520, 105.5050],
-          [-5.8550, 105.6100],
-          [-5.8900, 105.8800],
-          [-6.0200, 105.9550]
+        reroutes: [
+          {
+            label: "Koridor Sekunder Terpetakan (Lintas Utara)",
+            coords: [
+              [-5.9520, 105.5050],
+              [-5.8550, 105.6100],
+              [-5.8900, 105.8800],
+              [-6.0200, 105.9550]
+            ]
+          },
+          {
+            label: "Deviasi Darurat Lintas Selatan P. Panaitan",
+            coords: [
+              [-5.9520, 105.5050],
+              [-6.2650, 105.5650],
+              [-6.2350, 105.8450],
+              [-6.0200, 105.9550]
+            ]
+          }
         ]
       },
       {
         id: "nelayan-krakatau",
         name: "Zona Tangkap Nelayan Perairan Krakatau",
         type: "Area Tangkap Tradisional (Polygon)",
-        rerouteClass: "Deviasi Darurat Zona Tangkap Selatan",
         geometryType: "Polygon",
         coords: [
           [-6.0550, 105.4650],
@@ -62,10 +91,23 @@ const VOLCANO_DATA = {
           [-6.1250, 105.5950],
           [-6.1450, 105.4850]
         ],
-        reroute: [
-          [-6.1450, 105.4850],
-          [-6.2400, 105.5400],
-          [-6.2650, 105.6600]
+        reroutes: [
+          {
+            label: "Deviasi Darurat Zona Tangkap Selatan",
+            coords: [
+              [-6.1450, 105.4850],
+              [-6.2400, 105.5400],
+              [-6.2650, 105.6600]
+            ]
+          },
+          {
+            label: "Deviasi Darurat Zona Tangkap Barat Laut (P. Legundi)",
+            coords: [
+              [-6.0550, 105.4650],
+              [-5.9250, 105.3650],
+              [-5.8500, 105.3100]
+            ]
+          }
         ]
       }
     ]
@@ -82,42 +124,61 @@ const VOLCANO_DATA = {
     defaultLevel: 3,
     defaultDir: 45,
     defaultReach: 25,
+    safeAnchorage: {
+      name: "Labuh Jangkar Lindung Teluk Hading / Utara Adonara",
+      coords: [-8.2350, 123.0950]
+    },
     corridors: [
       {
         id: "pelabuhan-larantuka",
         name: "Pelabuhan Penyeberangan Larantuka",
         type: "Titik Sandar Dermaga Utama (Point Geofence)",
-        rerouteClass: "Pengalihan Sandar ke Pelabuhan Cadangan Waiwerang",
         geometryType: "Point",
         coords: [[-8.3440, 122.9810]],
-        reroute: [
-          [-8.3440, 122.9810],
-          [-8.3650, 123.0950],
-          [-8.3880, 123.1620]
+        reroutes: [
+          {
+            label: "Pengalihan Sandar ke Pelabuhan Cadangan Waiwerang",
+            coords: [
+              [-8.3440, 122.9810],
+              [-8.3650, 123.0950],
+              [-8.3880, 123.1620]
+            ]
+          },
+          {
+            label: "Pengalihan Sandar ke Dermaga Utara Terong",
+            coords: [
+              [-8.3440, 122.9810],
+              [-8.2650, 123.0650],
+              [-8.2520, 123.1350]
+            ]
+          }
         ]
       },
       {
         id: "feri-larantuka-adonara",
         name: "Koridor Feri Larantuka – Adonara",
         type: "Jalur Penyeberangan Selat Gonzales (LineString)",
-        rerouteClass: "Koridor Sekunder Terpetakan (Selat Boleng Timur)",
         geometryType: "Line",
         coords: [
           [-8.3440, 122.9810],
           [-8.3480, 123.0150],
           [-8.3520, 123.0480]
         ],
-        reroute: [
-          [-8.3440, 122.9810],
-          [-8.2850, 123.0550],
-          [-8.3520, 123.0480]
+        reroutes: [
+          {
+            label: "Koridor Sekunder Terpetakan (Selat Boleng Timur)",
+            coords: [
+              [-8.3440, 122.9810],
+              [-8.2850, 123.0550],
+              [-8.3520, 123.0480]
+            ]
+          }
         ]
       },
       {
         id: "nelayan-selat-lewotobi",
         name: "Zona Tangkap Nelayan Teluk Oka",
         type: "Area Tangkap Pesisir Timur (Polygon)",
-        rerouteClass: "Deviasi Darurat Perairan Utara Adonara",
         geometryType: "Polygon",
         coords: [
           [-8.4100, 122.8800],
@@ -125,10 +186,15 @@ const VOLCANO_DATA = {
           [-8.4650, 122.9700],
           [-8.4800, 122.8950]
         ],
-        reroute: [
-          [-8.3950, 122.9550],
-          [-8.2700, 123.0200],
-          [-8.2450, 123.1100]
+        reroutes: [
+          {
+            label: "Deviasi Darurat Perairan Utara Adonara",
+            coords: [
+              [-8.3950, 122.9550],
+              [-8.2700, 123.0200],
+              [-8.2450, 123.1100]
+            ]
+          }
         ]
       }
     ]
@@ -145,30 +211,46 @@ const VOLCANO_DATA = {
     defaultLevel: 2,
     defaultDir: 0,
     defaultReach: 0,
+    safeAnchorage: {
+      name: "Labuh Jangkar Lindung Pelabuhan Tahuna",
+      coords: [3.6050, 125.4850]
+    },
     corridors: [
       {
         id: "pelni-tahuna-siau",
         name: "Koridor Kapal Tahuna – Siau (Mahengetang)",
         type: "Jalur Pelayaran Antar-Pulau (LineString)",
-        rerouteClass: "Koridor Sekunder Terpetakan (Lintas Barat P. Kahakitang)",
         geometryType: "Line",
         coords: [
           [3.2450, 125.5150],
           [3.1420, 125.4930],
           [3.0150, 125.4750]
         ],
-        reroute: [
-          [3.2450, 125.5150],
-          [3.1650, 125.3950],
-          [3.0450, 125.3900],
-          [3.0150, 125.4750]
+        reroutes: [
+          {
+            label: "Koridor Sekunder Terpetakan (Lintas Barat P. Kahakitang)",
+            coords: [
+              [3.2450, 125.5150],
+              [3.1650, 125.3950],
+              [3.0450, 125.3900],
+              [3.0150, 125.4750]
+            ]
+          },
+          {
+            label: "Koridor Cadangan Lintas Timur Laut",
+            coords: [
+              [3.2450, 125.5150],
+              [3.1750, 125.5950],
+              [3.0550, 125.5850],
+              [3.0150, 125.4750]
+            ]
+          }
         ]
       },
       {
         id: "nelayan-mahengetang",
         name: "Zona Tangkap Nelayan Karang Mahengetang",
         type: "Area Tangkap Tradisional (Polygon)",
-        rerouteClass: "Deviasi Darurat Zona Tangkap Timur Laut",
         geometryType: "Polygon",
         coords: [
           [3.1550, 125.4700],
@@ -176,10 +258,15 @@ const VOLCANO_DATA = {
           [3.1180, 125.5150],
           [3.1180, 125.4700]
         ],
-        reroute: [
-          [3.1550, 125.5150],
-          [3.2100, 125.5750],
-          [3.2550, 125.6100]
+        reroutes: [
+          {
+            label: "Deviasi Darurat Zona Tangkap Timur Laut",
+            coords: [
+              [3.1550, 125.5150],
+              [3.2100, 125.5750],
+              [3.2550, 125.6100]
+            ]
+          }
         ]
       }
     ]
@@ -193,7 +280,6 @@ const LEVEL_META = {
   4: { label: "LEVEL IV (AWAS)", vona: "RED", krbKm: 8.0, badgeClass: "badge-danger" }
 };
 
-// State Aplikasi
 let state = {
   volcanoId: "anak-krakatau",
   level: 3,
@@ -203,7 +289,6 @@ let state = {
   checkedPoint: null
 };
 
-// Inisialisasi Peta Leaflet dengan OpenStreetMap (Bebas Watermark API Key)
 const map = L.map("map", {
   zoomControl: true,
   attributionControl: true
@@ -218,7 +303,6 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const layerGroup = L.layerGroup().addTo(map);
 let vesselMarker = null;
 
-// Utilitas Geospasial Lokal (Kilometer)
 function toLocalKm(lat, lon, refLat, refLon) {
   const kmLat = (lat - refLat) * 111.32;
   const kmLon = (lon - refLon) * (111.32 * Math.cos((refLat * Math.PI) / 180));
@@ -271,9 +355,10 @@ function isPointInAshSector(volcano, xKm, yKm, dirDeg, reachKm) {
   return diff <= 22.5;
 }
 
-function evaluateCorridor(volcano, corridor) {
+// Evaluasi Geometri Generik (Dipakai untuk Rute Utama MAUPUN Jalur Alternatif)
+function evaluateGeometryStatus(volcano, coords) {
   const meta = LEVEL_META[state.level];
-  const localPts = corridor.coords.map(([lat, lon]) => toLocalKm(lat, lon, volcano.lat, volcano.lon));
+  const localPts = coords.map(([lat, lon]) => toLocalKm(lat, lon, volcano.lat, volcano.lon));
 
   let minDist = Infinity;
   let hitsAsh = false;
@@ -295,42 +380,86 @@ function evaluateCorridor(volcano, corridor) {
   }
 
   const hitsKrb = minDist <= meta.krbKm;
+  if (hitsKrb || (hitsAsh && state.level >= 4)) return "DANGER";
+  if (hitsAsh) return "WARNING";
+  return "SAFE";
+}
 
-  if (hitsKrb || (hitsAsh && state.level >= 4)) {
-    const subReason =
+// Evaluasi Berjenjang: Cek Jalur Utama -> Pilih Jalur Alternatif Terbaik yang Lolos Uji
+function evaluateCorridorCascade(volcano, corridor) {
+  const primaryStatus = evaluateGeometryStatus(volcano, corridor.coords);
+
+  let bestReroute = null;
+  if (corridor.reroutes && corridor.reroutes.length > 0) {
+    const scored = corridor.reroutes.map((r) => ({
+      ...r,
+      status: evaluateGeometryStatus(volcano, r.coords)
+    }));
+    // Prioritaskan alternatif SAFE, jika tidak ada ambil WARNING, jika semua DANGER ambil yang pertama sebagai blocked
+    bestReroute =
+      scored.find((r) => r.status === "SAFE") ||
+      scored.find((r) => r.status === "WARNING") ||
+      scored[0];
+  }
+
+  const allRoutesBlocked = !bestReroute || bestReroute.status === "DANGER";
+
+  if (primaryStatus === "DANGER") {
+    let advice =
       volcano.category === "SUBMARINE"
         ? "DILARANG MELINTAS. Rute melewati zona eksklusi kawah bawah laut (risiko bualan gas beracun, penurunan daya apung kapal, & batu apung)."
         : corridor.geometryType === "Point"
         ? "PELABUHAN TERPAPAR ZONA BAHAYA / ABU PADAT. Tunda aktivitas sandar dan alihkan kapal ke pelabuhan cadangan."
-        : "DILARANG MELINTAS. Rute memotong radius KRB atau jalur abu padat Level IV. Gunakan jalur alternatif terpetakan.";
+        : "DILARANG MELINTAS. Rute memotong radius KRB atau jalur abu padat Level IV.";
+
+    if (allRoutesBlocked) {
+      advice += ` SELURUH JALUR ALTERNATIF TERTUTUP BAHAYA — Tunda keberangkatan (Hold in Port) atau menuju ${volcano.safeAnchorage.name}.`;
+    } else if (bestReroute.status === "WARNING") {
+      advice += ` Dialihkan ke ${bestReroute.label} dengan status Waspada Hujan Abu (wajib radar & filter mesin).`;
+    } else {
+      advice += ` Dialihkan ke ${bestReroute.label} yang terverifikasi aman.`;
+    }
 
     return {
       status: "DANGER",
       badge: "BAHAYA • TUNDA",
       badgeClass: "badge-danger",
       color: "#ef4444",
-      advice: subReason
+      advice,
+      bestReroute,
+      allRoutesBlocked
     };
   }
-  if (hitsAsh) {
-    const portWarn =
+
+  if (primaryStatus === "WARNING") {
+    let advice =
       corridor.geometryType === "Point"
         ? "PELABUHAN DALAM SEKTOR HUJAN ABU. Siagakan protokol pembersihan dermaga & pandu kapal dengan radar kabut."
         : "POTENSI HUJAN ABU. Tutup ventilasi ruang mesin & filter udara, nyalakan radar navigasi dan lampu kabut.";
+
+    if (!allRoutesBlocked && bestReroute.status === "SAFE") {
+      advice += ` Tersedia opsi memutar bebas abu melalui ${bestReroute.label}.`;
+    }
+
     return {
       status: "WARNING",
       badge: "WASPADA ABU",
       badgeClass: "badge-warn",
       color: "#f59e0b",
-      advice: portWarn
+      advice,
+      bestReroute,
+      allRoutesBlocked
     };
   }
+
   return {
     status: "SAFE",
     badge: "AMAN BERLAYAR",
     badgeClass: "badge-safe",
     color: "#10b981",
-    advice: "Berada di luar radius KRB/eksklusi maupun sektor sebaran abu vulkanik."
+    advice: "Berada di luar radius KRB/eksklusi maupun sektor sebaran abu vulkanik.",
+    bestReroute,
+    allRoutesBlocked: false
   };
 }
 
@@ -382,7 +511,6 @@ function renderAll() {
   const meta = LEVEL_META[state.level];
   const isSubmarine = volcano.category === "SUBMARINE";
 
-  // Update Kartu Telemetri
   document.getElementById("volcanoRegion").textContent = volcano.region;
   document.getElementById("volcanoName").textContent = volcano.name;
   document.getElementById("volcanoTypePill").textContent = volcano.categoryLabel;
@@ -408,7 +536,6 @@ function renderAll() {
         : `Aktivitas vulkanik terpantau kondusif tanpa sebaran abu signifikan. Tetap patuhi radius aman KRB ${meta.krbKm.toFixed(1)} km.`;
   }
 
-  // Bersihkan & Gambar Ulang Layer Peta
   layerGroup.clearLayers();
 
   // 1. Lingkaran KRB / Zona Eksklusi Bawah Laut
@@ -421,7 +548,7 @@ function renderAll() {
     fillOpacity: 0.22
   }).addTo(layerGroup);
 
-  // 2. Poligon Sektor Sebaran Abu VONA (Khusus Non-Submarine)
+  // 2. Poligon Sektor Sebaran Abu VONA
   const ashCoords = buildAshPolygonLatLngs(volcano, state.ashDir, state.ashReach);
   if (ashCoords.length > 0) {
     L.polygon(ashCoords, {
@@ -443,14 +570,21 @@ function renderAll() {
     .addTo(layerGroup)
     .bindPopup(`<b>${volcano.name}</b> (${volcano.categoryLabel})<br>Status: ${meta.label}<br>Radius Bahaya: ${meta.krbKm.toFixed(1)} km`);
 
-  // 4. Render Pelabuhan, Koridor Pelayaran & Daftar UI
+  // 4. Evaluasi Berjenjang Koridor & Render UI
   const routeListEl = document.getElementById("routeList");
   routeListEl.innerHTML = "";
   document.getElementById("routeCountLabel").textContent = `${volcano.corridors.length} Objek`;
 
+  let anyCorridorCompletelyBlocked = false;
+
   volcano.corridors.forEach((corridor) => {
-    const evalRes = evaluateCorridor(volcano, corridor);
-    const isRerouteOn = state.activeReroutes.has(corridor.id) && evalRes.status !== "SAFE";
+    const evalRes = evaluateCorridorCascade(volcano, corridor);
+    if (evalRes.status === "DANGER" && evalRes.allRoutesBlocked) {
+      anyCorridorCompletelyBlocked = true;
+    }
+
+    const canShowReroute = evalRes.status !== "SAFE" && !evalRes.allRoutesBlocked && evalRes.bestReroute;
+    const isRerouteOn = canShowReroute && state.activeReroutes.has(corridor.id);
 
     if (corridor.geometryType === "Point") {
       const portIcon = L.divIcon({
@@ -481,25 +615,36 @@ function renderAll() {
         .bindPopup(`<b>${corridor.name}</b><br>Status: ${evalRes.badge}`);
     }
 
-    if (isRerouteOn && corridor.reroute) {
-      L.polyline(corridor.reroute, {
-        color: "#00ffde",
+    // Gambar Jalur Alternatif yang Lolos Verifikasi Spasial
+    if (isRerouteOn) {
+      const altColor = evalRes.bestReroute.status === "WARNING" ? "#f59e0b" : "#00ffde";
+      const altStatusLabel =
+        evalRes.bestReroute.status === "WARNING" ? "Alternatif Terbatas (Waspada Abu)" : "Alternatif Aman Terverifikasi";
+      L.polyline(evalRes.bestReroute.coords, {
+        color: altColor,
         weight: 4.5,
         dashArray: "9, 7"
       })
         .addTo(layerGroup)
-        .bindPopup(`<b>${corridor.rerouteClass}</b><br>${corridor.name}`);
+        .bindPopup(`<b>${evalRes.bestReroute.label}</b><br>Status: ${altStatusLabel}`);
     }
 
     const item = document.createElement("div");
     item.className = "route-item";
     item.style.borderLeftColor = evalRes.color;
+
+    const subLabel = evalRes.allRoutesBlocked
+      ? "⛔ Semua Opsi Koridor Alternatif Tertutup Dampak Erupsi"
+      : evalRes.bestReroute
+      ? `↳ Opsi Terpilih: ${evalRes.bestReroute.label}`
+      : "";
+
     item.innerHTML = `
       <div class="route-top">
         <div>
           <div class="route-name">${corridor.name}</div>
           <div class="route-type">${corridor.type}</div>
-          <div class="route-class-tag">↳ ${corridor.rerouteClass}</div>
+          <div class="route-class-tag">${subLabel}</div>
         </div>
         <span class="badge ${evalRes.badgeClass}">${evalRes.badge}</span>
       </div>
@@ -507,23 +652,51 @@ function renderAll() {
     `;
 
     if (evalRes.status !== "SAFE") {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `btn-reroute ${isRerouteOn ? "active" : ""}`;
-      btn.textContent = isRerouteOn ? "✓ Jalur Alternatif Aktif" : "Tampilkan Jalur Alternatif";
-      btn.addEventListener("click", () => {
-        if (state.activeReroutes.has(corridor.id)) {
-          state.activeReroutes.delete(corridor.id);
-        } else {
-          state.activeReroutes.add(corridor.id);
-        }
-        renderAll();
-      });
-      item.appendChild(btn);
+      if (evalRes.allRoutesBlocked) {
+        const blockedBox = document.createElement("div");
+        blockedBox.className = "route-blocked-alert";
+        blockedBox.textContent = `PENUTUPAN SEMENTARA: Jalur alternatif juga terpapar zona bahaya. Kapal wajib Hold in Port / menuju ${volcano.safeAnchorage.name}.`;
+        item.appendChild(blockedBox);
+      } else if (evalRes.bestReroute) {
+        const isWarnAlt = evalRes.bestReroute.status === "WARNING";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn-reroute ${isWarnAlt ? "warn-route" : ""} ${isRerouteOn ? "active" : ""}`;
+        btn.textContent = isRerouteOn
+          ? isWarnAlt
+            ? "✓ Alternatif Waspada Abu Aktif"
+            : "✓ Jalur Alternatif Aman Aktif"
+          : isWarnAlt
+          ? "Tampilkan Alternatif (Waspada Abu)"
+          : "Tampilkan Jalur Alternatif Aman";
+
+        btn.addEventListener("click", () => {
+          if (state.activeReroutes.has(corridor.id)) {
+            state.activeReroutes.delete(corridor.id);
+          } else {
+            state.activeReroutes.add(corridor.id);
+          }
+          renderAll();
+        });
+        item.appendChild(btn);
+      }
     }
 
     routeListEl.appendChild(item);
   });
+
+  // 5. Jika Ada Koridor yang Semua Alternatifnya Tertutup, Tampilkan Titik Safe Anchorage di Peta
+  if (anyCorridorCompletelyBlocked && volcano.safeAnchorage) {
+    L.circleMarker(volcano.safeAnchorage.coords, {
+      radius: 9,
+      color: "#00ffde",
+      weight: 2.5,
+      fillColor: "#10b981",
+      fillOpacity: 0.95
+    })
+      .addTo(layerGroup)
+      .bindPopup(`<b>TITIK LABUH JANGKAR DARURAT</b><br>${volcano.safeAnchorage.name}`);
+  }
 
   if (state.checkedPoint) {
     updatePositionCheck(state.checkedPoint.lat, state.checkedPoint.lon, state.checkedPoint.sourceLabel);
@@ -532,7 +705,6 @@ function renderAll() {
   syncSimulatorUI();
 }
 
-// Sinkronisasi Kontrol Simulator (Desktop & Mobile)
 function mountSimulatorControls(targetEl) {
   const tpl = document.getElementById("simulatorControlsTemplate");
   targetEl.appendChild(tpl.content.cloneNode(true));
@@ -541,7 +713,6 @@ function mountSimulatorControls(targetEl) {
 mountSimulatorControls(document.getElementById("desktopSimMount"));
 mountSimulatorControls(document.getElementById("mobileSimMount"));
 
-// Cegah sentuhan di panel simulator desktop menggeser peta
 const desktopSimBox = document.getElementById("desktopFloatingSim");
 L.DomEvent.disableClickPropagation(desktopSimBox);
 L.DomEvent.disableScrollPropagation(desktopSimBox);
@@ -609,14 +780,12 @@ document.querySelectorAll("[data-sim-erupt]").forEach((btn) => {
   });
 });
 
-// Toggle Collapse Panel Simulator Desktop
 const btnToggleDesktopSim = document.getElementById("btnToggleDesktopSim");
 btnToggleDesktopSim.addEventListener("click", () => {
   desktopSimBox.classList.toggle("collapsed");
   btnToggleDesktopSim.textContent = desktopSimBox.classList.contains("collapsed") ? "Buka Panel" : "Ciutkan";
 });
 
-// Tab Navigasi Mobile/Tablet
 const tabMonitor = document.getElementById("tabMonitor");
 const tabSimulator = document.getElementById("tabSimulator");
 const monitorSection = document.getElementById("monitorSection");
@@ -636,7 +805,6 @@ tabSimulator.addEventListener("click", () => {
   monitorSection.classList.add("hidden-mobile");
 });
 
-// Ganti Gunung Api
 document.getElementById("volcanoSelect").addEventListener("change", (e) => {
   state.volcanoId = e.target.value;
   const v = VOLCANO_DATA[state.volcanoId];
@@ -659,12 +827,10 @@ document.getElementById("volcanoSelect").addEventListener("change", (e) => {
   renderAll();
 });
 
-// Klik Peta untuk Cek Keamanan Posisi
 map.on("click", (e) => {
   updatePositionCheck(e.latlng.lat, e.latlng.lng, "Titik Klik Peta");
 });
 
-// Tombol Cek GPS Perangkat
 document.getElementById("btnCheckGps").addEventListener("click", () => {
   if (!navigator.geolocation) {
     alert("Browser tidak mendukung HTML5 Geolocation.");
@@ -687,5 +853,4 @@ document.getElementById("btnCheckGps").addEventListener("click", () => {
   );
 });
 
-// Render Awal
 renderAll();
