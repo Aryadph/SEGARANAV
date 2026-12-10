@@ -1,0 +1,676 @@
+:root {
+  /* Palet Kelautan Deep Oceanic & Maritime Teal */
+  --ocean-abyss: #03101e;
+  --ocean-deep: #061a2e;
+  --ocean-surface: #0a2540;
+  --ocean-glass: rgba(6, 26, 46, 0.92);
+  --ocean-card: rgba(11, 39, 68, 0.72);
+  --ocean-border: rgba(0, 202, 255, 0.24);
+  --ocean-border-strong: rgba(0, 255, 222, 0.45);
+
+  --accent-blue: #0065f8;
+  --accent-cyan: #00caff;
+  --accent-aqua: #00ffde;
+
+  --text-primary: #e6f7ff;
+  --text-secondary: #94bfd8;
+  --text-muted: #5e8aa6;
+
+  --safe-color: #10b981;
+  --safe-bg: rgba(16, 185, 129, 0.14);
+  --warn-color: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.16);
+  --danger-color: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.18);
+
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-ocean: 0 12px 32px rgba(2, 10, 20, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--ocean-abyss);
+  color: var(--text-primary);
+}
+
+/* Layout Utama: Mobile-First (Atas Peta, Bawah Panel) */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+}
+
+/* Top Header Navigasi */
+.topbar {
+  height: 54px;
+  min-height: 54px;
+  padding: 0 14px;
+  background: linear-gradient(90deg, #031222 0%, #07223d 55%, #04172b 100%);
+  border-bottom: 1px solid var(--ocean-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--accent-aqua), var(--accent-blue));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 14px rgba(0, 202, 255, 0.45);
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #021120;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.brand-title span {
+  color: var(--accent-cyan);
+}
+
+.brand-sub {
+  display: none;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-volcano {
+  background: var(--ocean-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--ocean-border-strong);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  max-width: 165px;
+}
+
+.btn-gps {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #021222;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-shadow: 0 0 14px rgba(0, 202, 255, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-gps:hover {
+  filter: brightness(1.08);
+}
+
+.btn-gps:active {
+  transform: scale(0.97);
+}
+
+/* Workspace Container */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Area Peta */
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 50dvh;
+  min-height: 240px;
+  background: #041322;
+  flex-shrink: 0;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Filter CSS Mengubah OpenStreetMap Standar Menjadi Biru Laut Dalam */
+.ocean-dark-tiles {
+  filter: invert(100%) hue-rotate(195deg) brightness(86%) contrast(108%) saturate(135%);
+}
+
+/* Legenda Ringkas di Pojok Kiri Bawah Peta */
+.map-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 600;
+  background: var(--ocean-glass);
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-md);
+  padding: 7px 10px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Panel Sidebar / Bottom Sheet */
+.control-drawer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--ocean-deep) 0%, var(--ocean-abyss) 100%);
+  border-top: 1px solid var(--ocean-border-strong);
+  z-index: 700;
+}
+
+/* Tab Navigasi Mobile/Tablet */
+.mobile-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(3, 16, 30, 0.96);
+  border-bottom: 1px solid var(--ocean-border);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--ocean-border);
+  background: var(--ocean-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-aqua);
+  background: rgba(0, 202, 255, 0.14);
+  box-shadow: inset 0 0 12px rgba(0, 202, 255, 0.15);
+}
+
+/* Konten Scrollable */
+.drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 202, 255, 0.25);
+  border-radius: 999px;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hidden-mobile {
+  display: none;
+}
+
+/* Kartu Telemetri & Data */
+.card {
+  background: var(--ocean-card);
+  border: 1px solid var(--ocean-border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.sub-tag {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.volcano-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.volcano-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.type-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 202, 255, 0.12);
+  border: 1px solid rgba(0, 202, 255, 0.32);
+  color: var(--accent-cyan);
+  white-space: nowrap;
+}
+
+.badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.badge-safe {
+  background: var(--safe-bg);
+  color: var(--safe-color);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.badge-warn {
+  background: var(--warn-bg);
+  color: var(--warn-color);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger-color);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.metric-box {
+  background: rgba(3, 16, 30, 0.65);
+  border: 1px solid rgba(0, 202, 255, 0.16);
+  border-radius: 8px;
+  padding: 7px 8px;
+}
+
+.metric-title {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.metric-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.summary-text {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.pos-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pos-distance {
+  font-size: 14px;
+  color: var(--accent-aqua);
+}
+
+.pos-coord-text {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Daftar Koridor & Zona Nelayan */
+.route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.route-item {
+  background: rgba(4, 20, 38, 0.85);
+  border: 1px solid var(--ocean-border);
+  border-left-width: 4px;
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.route-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.route-type {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.route-class-tag {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-aqua);
+}
+
+.route-advice {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.btn-reroute {
+  align-self: flex-start;
+  margin-top: 2px;
+  background: rgba(0, 255, 222, 0.12);
+  color: var(--accent-aqua);
+  border: 1px solid rgba(0, 255, 222, 0.45);
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-reroute.active {
+  background: var(--accent-aqua);
+  color: #031526;
+}
+
+.maritime-disclaimer {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(3, 16, 30, 0.65);
+  border: 1px dashed rgba(0, 202, 255, 0.25);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Kontrol Simulator Erupsi */
+.sim-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sim-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sim-val {
+  color: var(--accent-aqua);
+  font-weight: 800;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  height: 6px;
+  cursor: pointer;
+}
+
+.submarine-note {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0, 202, 255, 0.1);
+  border: 1px solid rgba(0, 202, 255, 0.3);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.sim-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.btn-sim-reset {
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-sim-erupt {
+  padding: 9px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #dc2626, #f97316);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+
+/* Floating Simulator KHUSUS Desktop Lebar (>= 1024px) */
+.desktop-floating-sim {
+  display: none;
+}
+
+/* Popup Leaflet Tema Kelautan */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: var(--ocean-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--ocean-border-strong);
+  box-shadow: var(--shadow-ocean);
+}
+
+.leaflet-control-attribution {
+  background: rgba(3, 16, 30, 0.82) !important;
+  color: var(--text-secondary) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent-cyan) !important;
+}
+
+/* Animasi Denyut Kawah */
+@keyframes pulseCrater {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.25); opacity: 0.45; }
+  100% { transform: scale(0.95); opacity: 0.9; }
+}
+
+.crater-marker {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #fff;
+  box-shadow: 0 0 14px #ef4444;
+  animation: pulseCrater 1.8s infinite ease-in-out;
+}
+
+.port-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Tablet (>= 768px) */
+@media (min-width: 768px) {
+  .brand-sub {
+    display: block;
+  }
+  .select-volcano {
+    max-width: 245px;
+  }
+  .map-stage {
+    height: 55dvh;
+  }
+}
+
+/* Desktop (>= 1024px): Split-Screen Kiri Panel, Kanan Peta Penuh */
+@media (min-width: 1024px) {
+  .workspace {
+    flex-direction: row;
+  }
+  .control-drawer {
+    order: 1;
+    width: 420px;
+    max-width: 420px;
+    height: 100%;
+    border-top: none;
+    border-right: 1px solid var(--ocean-border-strong);
+  }
+  .map-stage {
+    order: 2;
+    flex: 1;
+    height: 100%;
+  }
+  .mobile-tabs {
+    display: none;
+  }
+  .hidden-mobile {
+    display: flex !important;
+  }
+  #simulatorSidebarSection {
+    display: none !important;
+  }
+  .desktop-floating-sim {
+    display: block;
+    position: absolute;
+    bottom: 22px;
+    right: 16px;
+    width: 335px;
+    z-index: 800;
+    background: var(--ocean-glass);
+    border: 1px solid var(--ocean-border-strong);
+    border-radius: var(--radius-lg);
+    padding: 13px;
+    box-shadow: var(--shadow-ocean);
+    backdrop-filter: blur(10px);
+  }
+  .desktop-floating-sim.collapsed .sim-body {
+    display: none;
+  }
+  .btn-collapse {
+    background: rgba(0, 202, 255, 0.14);
+    border: 1px solid var(--ocean-border);
+    color: var(--accent-cyan);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}

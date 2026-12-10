@@ -3,603 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SEGARA-NAV — Navigasi Maritim & Mitigasi Erupsi Gunung Api Pulau</title>
+  <title>SEGARA-NAV — Navigasi Maritim & Mitigasi Erupsi Gunung Api</title>
 
   <!-- Leaflet.js CSS (100% Open-Source Tanpa API Key) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-
-  <style>
-    :root {
-      /* Palet Kelautan Deep Oceanic & Maritime Teal */
-      --ocean-abyss: #03101e;
-      --ocean-deep: #061a2e;
-      --ocean-surface: #0a2540;
-      --ocean-glass: rgba(6, 26, 46, 0.92);
-      --ocean-card: rgba(11, 39, 68, 0.72);
-      --ocean-border: rgba(0, 202, 255, 0.24);
-      --ocean-border-strong: rgba(0, 255, 222, 0.45);
-
-      --accent-blue: #0065f8;
-      --accent-cyan: #00caff;
-      --accent-aqua: #00ffde;
-
-      --text-primary: #e6f7ff;
-      --text-secondary: #94bfd8;
-      --text-muted: #5e8aa6;
-
-      --safe-color: #10b981;
-      --safe-bg: rgba(16, 185, 129, 0.14);
-      --warn-color: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.16);
-      --danger-color: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.18);
-
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-ocean: 0 12px 32px rgba(2, 10, 20, 0.65);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--ocean-abyss);
-      color: var(--text-primary);
-    }
-
-    /* Layout Utama: Mobile-First (Atas Peta, Bawah Panel) */
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100dvh;
-    }
-
-    /* Top Header Navigasi */
-    .topbar {
-      height: 54px;
-      min-height: 54px;
-      padding: 0 14px;
-      background: linear-gradient(90deg, #031222 0%, #07223d 55%, #04172b 100%);
-      border-bottom: 1px solid var(--ocean-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 1000;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, var(--accent-aqua), var(--accent-blue));
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 14px rgba(0, 202, 255, 0.45);
-      flex-shrink: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #021120;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      white-space: nowrap;
-    }
-
-    .brand-title span {
-      color: var(--accent-cyan);
-    }
-
-    .brand-sub {
-      display: none;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .select-volcano {
-      background: var(--ocean-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--ocean-border-strong);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-      max-width: 155px;
-    }
-
-    .btn-gps {
-      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-      color: #021222;
-      border: none;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      box-shadow: 0 0 14px rgba(0, 202, 255, 0.35);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-gps:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-gps:active {
-      transform: scale(0.97);
-    }
-
-    /* Workspace Container */
-    .workspace {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      position: relative;
-    }
-
-    /* Area Peta */
-    .map-stage {
-      position: relative;
-      width: 100%;
-      height: 50dvh;
-      min-height: 240px;
-      background: #041322;
-      flex-shrink: 0;
-    }
-
-    #map {
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    /* Filter CSS Mengubah OpenStreetMap Standar Menjadi Biru Laut Dalam */
-    .ocean-dark-tiles {
-      filter: invert(100%) hue-rotate(195deg) brightness(86%) contrast(108%) saturate(135%);
-    }
-
-    /* Legenda Ringkas di Pojok Kiri Bawah Peta */
-    .map-legend {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      z-index: 600;
-      background: var(--ocean-glass);
-      border: 1px solid var(--ocean-border);
-      border-radius: var(--radius-md);
-      padding: 7px 10px;
-      font-size: 10.5px;
-      color: var(--text-secondary);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    /* Panel Sidebar / Bottom Sheet */
-    .control-drawer {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, var(--ocean-deep) 0%, var(--ocean-abyss) 100%);
-      border-top: 1px solid var(--ocean-border-strong);
-      z-index: 700;
-    }
-
-    /* Tab Navigasi Mobile/Tablet */
-    .mobile-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 10px 12px;
-      background: rgba(3, 16, 30, 0.96);
-      border-bottom: 1px solid var(--ocean-border);
-      flex-shrink: 0;
-    }
-
-    .tab-btn {
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--ocean-border);
-      background: var(--ocean-card);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn.active {
-      border-color: var(--accent-cyan);
-      color: var(--accent-aqua);
-      background: rgba(0, 202, 255, 0.14);
-      box-shadow: inset 0 0 12px rgba(0, 202, 255, 0.15);
-    }
-
-    /* Konten Scrollable */
-    .drawer-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .drawer-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .drawer-scroll::-webkit-scrollbar-thumb {
-      background: rgba(0, 202, 255, 0.25);
-      border-radius: 999px;
-    }
-
-    .panel-section {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .hidden-mobile {
-      display: none;
-    }
-
-    /* Kartu Telemetri & Data */
-    .card {
-      background: var(--ocean-card);
-      border: 1px solid var(--ocean-border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .card-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-    }
-
-    .badge {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-
-    .badge-safe {
-      background: var(--safe-bg);
-      color: var(--safe-color);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn-color);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .badge-danger {
-      background: var(--danger-bg);
-      color: var(--danger-color);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-    }
-
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 8px 0;
-    }
-
-    .metric-box {
-      background: rgba(3, 16, 30, 0.65);
-      border: 1px solid rgba(0, 202, 255, 0.16);
-      border-radius: 8px;
-      padding: 7px 8px;
-    }
-
-    .metric-title {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-bottom: 2px;
-    }
-
-    .metric-val {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-primary);
-    }
-
-    .summary-text {
-      font-size: 12px;
-      line-height: 1.48;
-      color: var(--text-secondary);
-    }
-
-    /* Daftar Koridor & Zona Nelayan */
-    .route-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .route-item {
-      background: rgba(4, 20, 38, 0.85);
-      border: 1px solid var(--ocean-border);
-      border-left-width: 4px;
-      border-radius: 10px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .route-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .route-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .route-type {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .route-advice {
-      font-size: 11.5px;
-      line-height: 1.42;
-      color: var(--text-secondary);
-    }
-
-    .btn-reroute {
-      align-self: flex-start;
-      margin-top: 2px;
-      background: rgba(0, 255, 222, 0.12);
-      color: var(--accent-aqua);
-      border: 1px solid rgba(0, 255, 222, 0.45);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-reroute.active {
-      background: var(--accent-aqua);
-      color: #031526;
-    }
-
-    /* Kontrol Simulator Erupsi */
-    .sim-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .sim-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .sim-val {
-      color: var(--accent-aqua);
-      font-weight: 800;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-cyan);
-      height: 6px;
-      cursor: pointer;
-    }
-
-    .sim-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .btn-sim-reset {
-      padding: 9px;
-      border-radius: 9px;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-sim-erupt {
-      padding: 9px;
-      border-radius: 9px;
-      border: none;
-      background: linear-gradient(135deg, #dc2626, #f97316);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
-    }
-
-    /* Floating Simulator KHUSUS Desktop Lebar (>= 1024px) */
-    .desktop-floating-sim {
-      display: none;
-    }
-
-    /* Popup Leaflet Tema Kelautan */
-    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
-      background: var(--ocean-glass);
-      color: var(--text-primary);
-      border: 1px solid var(--ocean-border-strong);
-      box-shadow: var(--shadow-ocean);
-    }
-
-    .leaflet-control-attribution {
-      background: rgba(3, 16, 30, 0.82) !important;
-      color: var(--text-secondary) !important;
-      font-size: 10px !important;
-    }
-
-    .leaflet-control-attribution a {
-      color: var(--accent-cyan) !important;
-    }
-
-    /* Animasi Denyut Kawah */
-    @keyframes pulseCrater {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      50% { transform: scale(1.25); opacity: 0.45; }
-      100% { transform: scale(0.95); opacity: 0.9; }
-    }
-
-    .crater-marker {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #ef4444;
-      border: 2px solid #fff;
-      box-shadow: 0 0 14px #ef4444;
-      animation: pulseCrater 1.8s infinite ease-in-out;
-    }
-
-    /* Tablet (>= 768px) */
-    @media (min-width: 768px) {
-      .brand-sub {
-        display: block;
-      }
-      .select-volcano {
-        max-width: 230px;
-      }
-      .map-stage {
-        height: 55dvh;
-      }
-    }
-
-    /* Desktop (>= 1024px): Split-Screen Kiri Panel, Kanan Peta Penuh */
-    @media (min-width: 1024px) {
-      .workspace {
-        flex-direction: row;
-      }
-      .control-drawer {
-        order: 1;
-        width: 410px;
-        max-width: 410px;
-        height: 100%;
-        border-top: none;
-        border-right: 1px solid var(--ocean-border-strong);
-      }
-      .map-stage {
-        order: 2;
-        flex: 1;
-        height: 100%;
-      }
-      .mobile-tabs {
-        display: none;
-      }
-      .hidden-mobile {
-        display: flex !important;
-      }
-      #simulatorSidebarSection {
-        display: none !important;
-      }
-      .desktop-floating-sim {
-        display: block;
-        position: absolute;
-        bottom: 22px;
-        right: 16px;
-        width: 335px;
-        z-index: 800;
-        background: var(--ocean-glass);
-        border: 1px solid var(--ocean-border-strong);
-        border-radius: var(--radius-lg);
-        padding: 13px;
-        box-shadow: var(--shadow-ocean);
-        backdrop-filter: blur(10px);
-      }
-      .desktop-floating-sim.collapsed .sim-body {
-        display: none;
-      }
-      .btn-collapse {
-        background: rgba(0, 202, 255, 0.14);
-        border: 1px solid var(--ocean-border);
-        color: var(--accent-cyan);
-        border-radius: 6px;
-        padding: 3px 8px;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-      }
-    }
-  </style>
+  <!-- Stylesheet Terpisah -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -609,14 +18,15 @@
         <div class="brand-icon">⚓</div>
         <div>
           <div class="brand-title">SEGARA<span>-NAV</span></div>
-          <div class="brand-sub">Sistem Navigasi Maritim & Mitigasi Abu Vulkanik • MAGMA ESDM</div>
+          <div class="brand-sub">Sistem Navigasi Maritim & Mitigasi Vulkanik • MAGMA ESDM</div>
         </div>
       </div>
 
       <div class="topbar-controls">
-        <select id="volcanoSelect" class="select-volcano" aria-label="Pilih Gunung Api Pulau">
-          <option value="anak-krakatau">G. Anak Krakatau (Selat Sunda)</option>
-          <option value="ruang">G. Ruang (Perairan Sitaro)</option>
+        <select id="volcanoSelect" class="select-volcano" aria-label="Pilih Gunung Api">
+          <option value="anak-krakatau">G. Anak Krakatau (Pulau)</option>
+          <option value="lewotobi">G. Lewotobi Laki-laki (Pesisir)</option>
+          <option value="banua-wuhu">G. Banua Wuhu (Bawah Laut)</option>
         </select>
         <button id="btnCheckGps" class="btn-gps" type="button">◎ Cek GPS</button>
       </div>
@@ -630,13 +40,13 @@
 
         <!-- Legenda Peta -->
         <div class="map-legend">
-          <span class="legend-item"><i class="dot" style="background:#ef4444;"></i>Zona KRB / Bahaya</span>
+          <span class="legend-item"><i class="dot" style="background:#ef4444;"></i>Zona KRB / Eksklusi</span>
           <span class="legend-item"><i class="dot" style="background:#f59e0b;"></i>Sektor Abu VONA</span>
-          <span class="legend-item"><i class="dot" style="background:#10b981;"></i>Rute Aman</span>
-          <span class="legend-item"><i class="dot" style="background:#00ffde;"></i>Rute Memutar</span>
+          <span class="legend-item"><i class="dot" style="background:#10b981;"></i>Rute / Pelabuhan Aman</span>
+          <span class="legend-item"><i class="dot" style="background:#00ffde;"></i>Jalur Alternatif</span>
         </div>
 
-        <!-- Panel Simulator Mengambang (Hanya Tampil di Desktop >= 1024px, Default Diciutkan) -->
+        <!-- Panel Simulator Mengambang (Khusus Desktop >= 1024px, Default Diciutkan) -->
         <aside id="desktopFloatingSim" class="desktop-floating-sim collapsed">
           <div class="card-header" style="margin-bottom:0;">
             <span class="card-label">● Simulator Erupsi (Demo)</span>
@@ -646,7 +56,7 @@
         </aside>
       </section>
 
-      <!-- Panel Telemetri & Rute (Bottom Sheet di HP/Tablet, Sidebar di Desktop) -->
+      <!-- Panel Telemetri & Rute -->
       <aside class="control-drawer">
         <!-- Tab Khusus Layar HP & Tablet -->
         <div class="mobile-tabs">
@@ -663,7 +73,10 @@
                 <span class="card-label" id="volcanoRegion">SELAT SUNDA</span>
                 <span class="badge badge-warn" id="volcanoLevelBadge">LEVEL III (SIAGA)</span>
               </div>
-              <div style="font-size:15px; font-weight:800;" id="volcanoName">G. Anak Krakatau</div>
+              <div class="volcano-title-row">
+                <div class="volcano-name" id="volcanoName">G. Anak Krakatau</div>
+                <span class="type-pill" id="volcanoTypePill">GUNUNG API PULAU</span>
+              </div>
 
               <div class="telemetry-grid">
                 <div class="metric-box">
@@ -671,11 +84,11 @@
                   <div class="metric-val" id="vonaCodeVal">ORANGE</div>
                 </div>
                 <div class="metric-box">
-                  <div class="metric-title">Radius KRB</div>
+                  <div class="metric-title">Radius Bahaya</div>
                   <div class="metric-val" id="krbRadiusVal">5.0 km</div>
                 </div>
                 <div class="metric-box">
-                  <div class="metric-title">Arah & Jarak Abu</div>
+                  <div class="metric-title" id="ashMetricTitle">Arah & Jarak Abu</div>
                   <div class="metric-val" id="ashVectorVal">075° / 22 km</div>
                 </div>
               </div>
@@ -686,24 +99,27 @@
             <div class="card">
               <div class="card-header">
                 <span class="card-label">Cek Keamanan Posisi Kapal</span>
-                <span style="font-size:10px; color:var(--text-muted);">GPS / KLIK PETA</span>
+                <span class="sub-tag">GPS / KLIK PETA</span>
               </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <div class="pos-status-row">
                 <span class="badge badge-safe" id="posStatusBadge">AMAN • DI LUAR ZONA BAHAYA</span>
-                <strong style="font-size:14px; color:var(--accent-aqua);" id="posDistanceText">-- km</strong>
+                <strong class="pos-distance" id="posDistanceText">-- km</strong>
               </div>
-              <div style="font-size:11.5px; color:var(--text-secondary);" id="posCoordText">
+              <div class="pos-coord-text" id="posCoordText">
                 Klik titik mana saja di perairan pada peta atau tekan tombol <b>Cek GPS</b> di atas.
               </div>
             </div>
 
-            <!-- Daftar Status Koridor Pelayaran & Zona Nelayan -->
+            <!-- Daftar Status Pelabuhan, Koridor Pelayaran & Zona Nelayan -->
             <div class="card">
               <div class="card-header">
-                <span class="card-label">Koridor Pelayaran & Zona Nelayan</span>
-                <span style="font-size:10.5px; color:var(--text-muted);" id="routeCountLabel">3 Jalur</span>
+                <span class="card-label">Pelabuhan, Koridor & Zona Nelayan</span>
+                <span class="sub-tag" id="routeCountLabel">3 Objek</span>
               </div>
               <div class="route-list" id="routeList"></div>
+              <div class="maritime-disclaimer">
+                <b>Catatan Regulasi Maritim (SOLAS & UU No. 17/2008):</b> Jalur alternatif mengutamakan koridor pelayaran sekunder terpetakan sebagai panduan taktis penghindaran zona bahaya. Nakhoda wajib tetap memantau batimetri kapal serta Maklumat Pelayaran (<i>Notice to Mariners</i>) dari Syahbandar setempat.
+              </div>
             </div>
           </div>
 
@@ -732,7 +148,7 @@
         <input type="range" min="1" max="4" step="1" value="3" data-sim-level />
       </div>
 
-      <div class="sim-group">
+      <div class="sim-group" data-ash-controls>
         <div class="sim-label-row">
           <span>Arah Sebaran Abu (Angin)</span>
           <span class="sim-val" data-sim-dir-text>075° (Timur-Timur Laut)</span>
@@ -740,12 +156,16 @@
         <input type="range" min="0" max="355" step="5" value="75" data-sim-dir />
       </div>
 
-      <div class="sim-group">
+      <div class="sim-group" data-ash-controls>
         <div class="sim-label-row">
           <span>Jangkauan Hujan Abu</span>
           <span class="sim-val" data-sim-reach-text>22 km</span>
         </div>
         <input type="range" min="0" max="45" step="1" value="22" data-sim-reach />
+      </div>
+
+      <div class="submarine-note" data-submarine-note style="display:none;">
+        Mode <b>Gunung Api Bawah Laut</b>: Sebaran abu atmosfer non-aktif. Zona bahaya berupa lingkaran eksklusi permukaan (risiko bualan gas beracun, penurunan daya apung kapal, & batu apung).
       </div>
 
       <div class="sim-actions">
@@ -757,598 +177,7 @@
 
   <!-- Leaflet.js Script -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
-  <script>
-    // Dataset Gunung Api Pulau & Koridor Maritim (Simulasi Data MAGMA + GeoJSON Lokal)
-    const VOLCANO_DATA = {
-      "anak-krakatau": {
-        id: "anak-krakatau",
-        name: "G. Anak Krakatau",
-        region: "SELAT SUNDA • LAMPUNG / BANTEN",
-        lat: -6.1021,
-        lon: 105.4230,
-        zoom: 10,
-        defaultLevel: 3,
-        defaultDir: 75,
-        defaultReach: 22,
-        corridors: [
-          {
-            id: "merak-bakauheni",
-            name: "Koridor Feri Merak – Bakauheni",
-            type: "Jalur Penyeberangan Utama (LineString)",
-            geometryType: "Line",
-            coords: [
-              [-5.9320, 105.9980],
-              [-5.9050, 105.8450],
-              [-5.8780, 105.6900],
-              [-5.8650, 105.7520]
-            ],
-            reroute: [
-              [-5.9320, 105.9980],
-              [-5.8350, 105.9350],
-              [-5.8150, 105.8100],
-              [-5.8650, 105.7520]
-            ]
-          },
-          {
-            id: "sebesi-cilegon",
-            name: "Jalur Logistik P. Sebesi – Cilegon",
-            type: "Kapal Logistik Antar-Pulau (LineString)",
-            geometryType: "Line",
-            coords: [
-              [-5.9520, 105.5050],
-              [-6.0120, 105.6750],
-              [-6.0200, 105.9550]
-            ],
-            reroute: [
-              [-5.9520, 105.5050],
-              [-5.8550, 105.6100],
-              [-5.8900, 105.8800],
-              [-6.0200, 105.9550]
-            ]
-          },
-          {
-            id: "nelayan-krakatau",
-            name: "Zona Tangkap Nelayan Perairan Krakatau",
-            type: "Area Tangkap Tradisional (Polygon)",
-            geometryType: "Polygon",
-            coords: [
-              [-6.0550, 105.4650],
-              [-6.0400, 105.5750],
-              [-6.1250, 105.5950],
-              [-6.1450, 105.4850]
-            ],
-            reroute: [
-              [-6.1450, 105.4850],
-              [-6.2400, 105.5400],
-              [-6.2650, 105.6600]
-            ]
-          }
-        ]
-      },
-      "ruang": {
-        id: "ruang",
-        name: "G. Ruang",
-        region: "PERAIRAN SITARO • SULAWESI UTARA",
-        lat: 2.3031,
-        lon: 125.3686,
-        zoom: 11,
-        defaultLevel: 2,
-        defaultDir: 240,
-        defaultReach: 10,
-        corridors: [
-          {
-            id: "tagulandang-biaro",
-            name: "Feri Tagulandang – Biaro",
-            type: "Jalur Penyeberangan Lokal (LineString)",
-            geometryType: "Line",
-            coords: [
-              [2.3450, 125.4120],
-              [2.2400, 125.3850],
-              [2.1150, 125.3720]
-            ],
-            reroute: [
-              [2.3450, 125.4120],
-              [2.2850, 125.4950],
-              [2.1550, 125.4650],
-              [2.1150, 125.3720]
-            ]
-          },
-          {
-            id: "pelni-tahuna-manado",
-            name: "Jalur Kapal Pelni Tahuna – Manado",
-            type: "Koridor Pelayaran Nasional (LineString)",
-            geometryType: "Line",
-            coords: [
-              [2.4400, 125.3100],
-              [2.2900, 125.2750],
-              [2.1200, 125.2350]
-            ],
-            reroute: [
-              [2.4400, 125.3100],
-              [2.3100, 125.1650],
-              [2.1200, 125.2350]
-            ]
-          },
-          {
-            id: "nelayan-selat-ruang",
-            name: "Zona Tangkap Nelayan Selat Ruang",
-            type: "Area Tangkap Tradisional (Polygon)",
-            geometryType: "Polygon",
-            coords: [
-              [2.3180, 125.3820],
-              [2.3420, 125.4250],
-              [2.2950, 125.4350],
-              [2.2780, 125.3920]
-            ],
-            reroute: [
-              [2.3420, 125.4250],
-              [2.3950, 125.4850],
-              [2.3450, 125.5250]
-            ]
-          }
-        ]
-      }
-    };
-
-    const LEVEL_META = {
-      1: { label: "LEVEL I (NORMAL)", vona: "GREEN", krbKm: 2.0, badgeClass: "badge-safe" },
-      2: { label: "LEVEL II (WASPADA)", vona: "YELLOW", krbKm: 3.5, badgeClass: "badge-warn" },
-      3: { label: "LEVEL III (SIAGA)", vona: "ORANGE", krbKm: 5.0, badgeClass: "badge-warn" },
-      4: { label: "LEVEL IV (AWAS)", vona: "RED", krbKm: 8.0, badgeClass: "badge-danger" }
-    };
-
-    // State Aplikasi
-    let state = {
-      volcanoId: "anak-krakatau",
-      level: 3,
-      ashDir: 75,
-      ashReach: 22,
-      activeReroutes: new Set(),
-      checkedPoint: null
-    };
-
-    // Inisialisasi Peta Leaflet dengan OpenStreetMap (Bebas Watermark API Key)
-    const map = L.map("map", {
-      zoomControl: true,
-      attributionControl: true
-    }).setView([-6.1021, 105.4230], 10);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18,
-      attribution: "&copy; OpenStreetMap contributors | SEGARA-NAV",
-      className: "ocean-dark-tiles"
-    }).addTo(map);
-
-    const layerGroup = L.layerGroup().addTo(map);
-    let vesselMarker = null;
-
-    // Utilitas Geospasial Lokal (Kilometer)
-    function toLocalKm(lat, lon, refLat, refLon) {
-      const kmLat = (lat - refLat) * 111.32;
-      const kmLon = (lon - refLon) * (111.32 * Math.cos((refLat * Math.PI) / 180));
-      return { x: kmLon, y: kmLat };
-    }
-
-    function fromLocalKm(xKm, yKm, refLat, refLon) {
-      const lat = refLat + yKm / 111.32;
-      const lon = refLon + xKm / (111.32 * Math.cos((refLat * Math.PI) / 180));
-      return [lat, lon];
-    }
-
-    function distPointToSegmentKm(px, py, ax, ay, bx, by) {
-      const dx = bx - ax;
-      const dy = by - ay;
-      if (dx === 0 && dy === 0) return Math.hypot(px - ax, py - ay);
-      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
-      return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
-    }
-
-    function compassDirectionLabel(deg) {
-      const dirs = ["Utara", "Timur Laut", "Timur", "Tenggara", "Selatan", "Barat Daya", "Barat", "Barat Laut"];
-      return dirs[Math.round(deg / 45) % 8];
-    }
-
-    function buildAshPolygonLatLngs(volcano, dirDeg, reachKm) {
-      if (reachKm <= 0) return [];
-      const spread = 45;
-      const start = dirDeg - spread / 2;
-      const end = dirDeg + spread / 2;
-      const pts = [[volcano.lat, volcano.lon]];
-      const steps = 20;
-      for (let i = 0; i <= steps; i++) {
-        const az = ((start + ((end - start) * i) / steps) * Math.PI) / 180;
-        const x = reachKm * Math.sin(az);
-        const y = reachKm * Math.cos(az);
-        pts.push(fromLocalKm(x, y, volcano.lat, volcano.lon));
-      }
-      return pts;
-    }
-
-    function isPointInAshSector(xKm, yKm, dirDeg, reachKm) {
-      if (reachKm <= 0) return false;
-      const dist = Math.hypot(xKm, yKm);
-      if (dist > reachKm) return false;
-      let angle = (Math.atan2(xKm, yKm) * 180) / Math.PI;
-      if (angle < 0) angle += 360;
-      let diff = Math.abs(angle - dirDeg);
-      if (diff > 180) diff = 360 - diff;
-      return diff <= 22.5;
-    }
-
-    function evaluateCorridor(volcano, corridor) {
-      const meta = LEVEL_META[state.level];
-      const localPts = corridor.coords.map(([lat, lon]) => toLocalKm(lat, lon, volcano.lat, volcano.lon));
-
-      let minDist = Infinity;
-      let hitsAsh = false;
-
-      for (let i = 0; i < localPts.length; i++) {
-        const p = localPts[i];
-        minDist = Math.min(minDist, Math.hypot(p.x, p.y));
-        if (isPointInAshSector(p.x, p.y, state.ashDir, state.ashReach)) hitsAsh = true;
-
-        if (i < localPts.length - 1) {
-          const q = localPts[i + 1];
-          minDist = Math.min(minDist, distPointToSegmentKm(0, 0, p.x, p.y, q.x, q.y));
-          for (let s = 1; s <= 10; s++) {
-            const mx = p.x + ((q.x - p.x) * s) / 10;
-            const my = p.y + ((q.y - p.y) * s) / 10;
-            if (isPointInAshSector(mx, my, state.ashDir, state.ashReach)) hitsAsh = true;
-          }
-        }
-      }
-
-      const hitsKrb = minDist <= meta.krbKm;
-
-      if (hitsKrb || (hitsAsh && state.level >= 4)) {
-        return {
-          status: "DANGER",
-          badge: "BAHAYA • TUNDA",
-          badgeClass: "badge-danger",
-          color: "#ef4444",
-          advice: "DILARANG MELINTAS. Rute memotong radius KRB atau jalur abu padat Level IV. Aktifkan jalur memutar."
-        };
-      }
-      if (hitsAsh) {
-        return {
-          status: "WARNING",
-          badge: "WASPADA ABU",
-          badgeClass: "badge-warn",
-          color: "#f59e0b",
-          advice: "POTENSI HUJAN ABU. Tutup ventilasi ruang mesin & filter udara, nyalakan radar navigasi dan lampu kabut."
-        };
-      }
-      return {
-        status: "SAFE",
-        badge: "AMAN BERLAYAR",
-        badgeClass: "badge-safe",
-        color: "#10b981",
-        advice: "Jalur berada di luar radius KRB maupun sektor sebaran abu vulkanik."
-      };
-    }
-
-    function updatePositionCheck(lat, lon, sourceLabel) {
-      state.checkedPoint = { lat, lon, sourceLabel };
-      const volcano = VOLCANO_DATA[state.volcanoId];
-      const meta = LEVEL_META[state.level];
-      const { x, y } = toLocalKm(lat, lon, volcano.lat, volcano.lon);
-      const distKm = Math.hypot(x, y);
-      const inKrb = distKm <= meta.krbKm;
-      const inAsh = isPointInAshSector(x, y, state.ashDir, state.ashReach);
-
-      const badgeEl = document.getElementById("posStatusBadge");
-      const distEl = document.getElementById("posDistanceText");
-      const coordEl = document.getElementById("posCoordText");
-
-      distEl.textContent = `${distKm.toFixed(1)} km`;
-
-      if (inKrb) {
-        badgeEl.className = "badge badge-danger";
-        badgeEl.textContent = "BAHAYA • DI DALAM ZONA KRB";
-        coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Segera menjauh keluar radius KRB (${meta.krbKm.toFixed(1)} km)!`;
-      } else if (inAsh) {
-        badgeEl.className = "badge badge-warn";
-        badgeEl.textContent = "WASPADA • DI DALAM SEKTOR ABU";
-        coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Berada di jalur sebaran abu. Tutup intake mesin & kurangi kecepatan.`;
-      } else {
-        badgeEl.className = "badge badge-safe";
-        badgeEl.textContent = "AMAN • DI LUAR ZONA BAHAYA";
-        coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Posisi berada ${distKm.toFixed(1)} km dari kawah ${volcano.name}, di luar radius KRB maupun sektor abu.`;
-      }
-
-      if (vesselMarker) map.removeLayer(vesselMarker);
-      vesselMarker = L.circleMarker([lat, lon], {
-        radius: 8,
-        color: "#ffffff",
-        weight: 2,
-        fillColor: inKrb ? "#ef4444" : inAsh ? "#f59e0b" : "#00ffde",
-        fillOpacity: 1
-      })
-        .addTo(map)
-        .bindPopup(`<b>${sourceLabel}</b><br>Jarak ke Kawah: <b>${distKm.toFixed(1)} km</b>`)
-        .openPopup();
-    }
-
-    function renderAll() {
-      const volcano = VOLCANO_DATA[state.volcanoId];
-      const meta = LEVEL_META[state.level];
-
-      // Update Kartu Telemetri
-      document.getElementById("volcanoRegion").textContent = volcano.region;
-      document.getElementById("volcanoName").textContent = volcano.name;
-      const lvlBadge = document.getElementById("volcanoLevelBadge");
-      lvlBadge.className = `badge ${meta.badgeClass}`;
-      lvlBadge.textContent = meta.label;
-
-      document.getElementById("vonaCodeVal").textContent = meta.vona;
-      document.getElementById("krbRadiusVal").textContent = `${meta.krbKm.toFixed(1)} km`;
-      document.getElementById("ashVectorVal").textContent = `${String(state.ashDir).padStart(3, "0")}° / ${state.ashReach} km`;
-      document.getElementById("volcanoSummary").textContent =
-        state.ashReach > 0
-          ? `Kolom abu teramati condong ke arah ${compassDirectionLabel(state.ashDir)} (${String(state.ashDir).padStart(3, "0")}°) sejauh ±${state.ashReach} km. Radius KRB ${meta.krbKm.toFixed(1)} km steril dari aktivitas pelayaran.`
-          : `Aktivitas vulkanik terpantau kondusif tanpa sebaran abu signifikan. Tetap patuhi radius aman KRB ${meta.krbKm.toFixed(1)} km.`;
-
-      // Bersihkan & Gambar Ulang Layer Peta
-      layerGroup.clearLayers();
-
-      // 1. Lingkaran KRB
-      L.circle([volcano.lat, volcano.lon], {
-        radius: meta.krbKm * 1000,
-        color: "#ef4444",
-        weight: 2,
-        dashArray: "6, 6",
-        fillColor: "#ef4444",
-        fillOpacity: 0.22
-      }).addTo(layerGroup);
-
-      // 2. Poligon Sektor Sebaran Abu VONA
-      const ashCoords = buildAshPolygonLatLngs(volcano, state.ashDir, state.ashReach);
-      if (ashCoords.length > 0) {
-        L.polygon(ashCoords, {
-          color: state.level >= 4 ? "#ef4444" : "#f59e0b",
-          weight: 1.8,
-          fillColor: state.level >= 4 ? "#ef4444" : "#f59e0b",
-          fillOpacity: 0.24
-        }).addTo(layerGroup);
-      }
-
-      // 3. Marker Pusat Kawah
-      const craterIcon = L.divIcon({
-        className: "",
-        html: '<div class="crater-marker"></div>',
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
-      });
-      L.marker([volcano.lat, volcano.lon], { icon: craterIcon })
-        .addTo(layerGroup)
-        .bindPopup(`<b>${volcano.name}</b><br>Status: ${meta.label}<br>Radius KRB: ${meta.krbKm.toFixed(1)} km`);
-
-      // 4. Render Koridor Pelayaran & Daftar UI
-      const routeListEl = document.getElementById("routeList");
-      routeListEl.innerHTML = "";
-      document.getElementById("routeCountLabel").textContent = `${volcano.corridors.length} Jalur`;
-
-      volcano.corridors.forEach((corridor) => {
-        const evalRes = evaluateCorridor(volcano, corridor);
-        const isRerouteOn = state.activeReroutes.has(corridor.id) && evalRes.status !== "SAFE";
-
-        if (corridor.geometryType === "Line") {
-          L.polyline(corridor.coords, {
-            color: evalRes.color,
-            weight: 4.5,
-            opacity: isRerouteOn ? 0.35 : 0.92
-          })
-            .addTo(layerGroup)
-            .bindPopup(`<b>${corridor.name}</b><br>Status: ${evalRes.badge}`);
-        } else {
-          L.polygon(corridor.coords, {
-            color: evalRes.color,
-            weight: 2,
-            fillColor: evalRes.color,
-            fillOpacity: isRerouteOn ? 0.08 : 0.2
-          })
-            .addTo(layerGroup)
-            .bindPopup(`<b>${corridor.name}</b><br>Status: ${evalRes.badge}`);
-        }
-
-        if (isRerouteOn && corridor.reroute) {
-          L.polyline(corridor.reroute, {
-            color: "#00ffde",
-            weight: 4.5,
-            dashArray: "9, 7"
-          })
-            .addTo(layerGroup)
-            .bindPopup(`<b>Jalur Alternatif Aman</b><br>${corridor.name}`);
-        }
-
-        const item = document.createElement("div");
-        item.className = "route-item";
-        item.style.borderLeftColor = evalRes.color;
-        item.innerHTML = `
-          <div class="route-top">
-            <div>
-              <div class="route-name">${corridor.name}</div>
-              <div class="route-type">${corridor.type}</div>
-            </div>
-            <span class="badge ${evalRes.badgeClass}">${evalRes.badge}</span>
-          </div>
-          <div class="route-advice">${evalRes.advice}</div>
-        `;
-
-        if (evalRes.status !== "SAFE") {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `btn-reroute ${isRerouteOn ? "active" : ""}`;
-          btn.textContent = isRerouteOn ? "✓ Jalur Memutar Aktif" : "Tampilkan Jalur Memutar";
-          btn.addEventListener("click", () => {
-            if (state.activeReroutes.has(corridor.id)) {
-              state.activeReroutes.delete(corridor.id);
-            } else {
-              state.activeReroutes.add(corridor.id);
-            }
-            renderAll();
-          });
-          item.appendChild(btn);
-        }
-
-        routeListEl.appendChild(item);
-      });
-
-      if (state.checkedPoint) {
-        updatePositionCheck(state.checkedPoint.lat, state.checkedPoint.lon, state.checkedPoint.sourceLabel);
-      }
-
-      syncSimulatorUI();
-    }
-
-    // Sinkronisasi Kontrol Simulator (Desktop & Mobile)
-    function mountSimulatorControls(targetEl) {
-      const tpl = document.getElementById("simulatorControlsTemplate");
-      targetEl.appendChild(tpl.content.cloneNode(true));
-    }
-
-    mountSimulatorControls(document.getElementById("desktopSimMount"));
-    mountSimulatorControls(document.getElementById("mobileSimMount"));
-
-    // Cegah sentuhan di panel simulator desktop menggeser peta
-    const desktopSimBox = document.getElementById("desktopFloatingSim");
-    L.DomEvent.disableClickPropagation(desktopSimBox);
-    L.DomEvent.disableScrollPropagation(desktopSimBox);
-
-    function syncSimulatorUI() {
-      const meta = LEVEL_META[state.level];
-      document.querySelectorAll("[data-sim-level]").forEach((el) => (el.value = state.level));
-      document.querySelectorAll("[data-sim-level-text]").forEach((el) => (el.textContent = meta.label));
-      document.querySelectorAll("[data-sim-dir]").forEach((el) => (el.value = state.ashDir));
-      document.querySelectorAll("[data-sim-dir-text]").forEach(
-        (el) => (el.textContent = `${String(state.ashDir).padStart(3, "0")}° (${compassDirectionLabel(state.ashDir)})`)
-      );
-      document.querySelectorAll("[data-sim-reach]").forEach((el) => (el.value = state.ashReach));
-      document.querySelectorAll("[data-sim-reach-text]").forEach((el) => (el.textContent = `${state.ashReach} km`));
-    }
-
-    document.querySelectorAll("[data-sim-level]").forEach((el) => {
-      el.addEventListener("input", (e) => {
-        state.level = Number(e.target.value);
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll("[data-sim-dir]").forEach((el) => {
-      el.addEventListener("input", (e) => {
-        state.ashDir = Number(e.target.value);
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll("[data-sim-reach]").forEach((el) => {
-      el.addEventListener("input", (e) => {
-        state.ashReach = Number(e.target.value);
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll("[data-sim-reset]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.level = 1;
-        state.ashReach = 0;
-        state.activeReroutes.clear();
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll("[data-sim-erupt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const v = VOLCANO_DATA[state.volcanoId];
-        state.level = 4;
-        state.ashDir = v.defaultDir;
-        state.ashReach = 30;
-        v.corridors.forEach((c) => state.activeReroutes.add(c.id));
-        renderAll();
-      });
-    });
-
-    // Toggle Collapse Panel Simulator Desktop
-    const btnToggleDesktopSim = document.getElementById("btnToggleDesktopSim");
-    btnToggleDesktopSim.addEventListener("click", () => {
-      desktopSimBox.classList.toggle("collapsed");
-      btnToggleDesktopSim.textContent = desktopSimBox.classList.contains("collapsed") ? "Buka Panel" : "Ciutkan";
-    });
-
-    // Tab Navigasi Mobile/Tablet
-    const tabMonitor = document.getElementById("tabMonitor");
-    const tabSimulator = document.getElementById("tabSimulator");
-    const monitorSection = document.getElementById("monitorSection");
-    const simSection = document.getElementById("simulatorSidebarSection");
-
-    tabMonitor.addEventListener("click", () => {
-      tabMonitor.classList.add("active");
-      tabSimulator.classList.remove("active");
-      monitorSection.classList.remove("hidden-mobile");
-      simSection.classList.add("hidden-mobile");
-    });
-
-    tabSimulator.addEventListener("click", () => {
-      tabSimulator.classList.add("active");
-      tabMonitor.classList.remove("active");
-      simSection.classList.remove("hidden-mobile");
-      monitorSection.classList.add("hidden-mobile");
-    });
-
-    // Ganti Gunung Api
-    document.getElementById("volcanoSelect").addEventListener("change", (e) => {
-      state.volcanoId = e.target.value;
-      const v = VOLCANO_DATA[state.volcanoId];
-      state.level = v.defaultLevel;
-      state.ashDir = v.defaultDir;
-      state.ashReach = v.defaultReach;
-      state.activeReroutes.clear();
-      state.checkedPoint = null;
-      if (vesselMarker) {
-        map.removeLayer(vesselMarker);
-        vesselMarker = null;
-      }
-      document.getElementById("posStatusBadge").className = "badge badge-safe";
-      document.getElementById("posStatusBadge").textContent = "AMAN • DI LUAR ZONA BAHAYA";
-      document.getElementById("posDistanceText").textContent = "-- km";
-      document.getElementById("posCoordText").innerHTML =
-        "Klik titik mana saja di perairan pada peta atau tekan tombol <b>Cek GPS</b> di atas.";
-
-      map.setView([v.lat, v.lon], v.zoom);
-      renderAll();
-    });
-
-    // Klik Peta untuk Cek Keamanan Posisi
-    map.on("click", (e) => {
-      updatePositionCheck(e.latlng.lat, e.latlng.lng, "Titik Klik Peta");
-    });
-
-    // Tombol Cek GPS Perangkat
-    document.getElementById("btnCheckGps").addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        alert("Browser tidak mendukung HTML5 Geolocation.");
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          map.setView([latitude, longitude], 10);
-          updatePositionCheck(latitude, longitude, "Posisi GPS Kapal");
-        },
-        () => {
-          const v = VOLCANO_DATA[state.volcanoId];
-          const demoLat = v.lat + 0.14;
-          const demoLon = v.lon + 0.16;
-          map.setView([demoLat, demoLon], 10);
-          updatePositionCheck(demoLat, demoLon, "Simulasi GPS Kapal");
-        },
-        { enableHighAccuracy: true, timeout: 6000 }
-      );
-    });
-
-    // Render Awal
-    renderAll();
-  </script>
+  <!-- Logika Aplikasi Terpisah -->
+  <script src="script.js"></script>
 </body>
 </html>
