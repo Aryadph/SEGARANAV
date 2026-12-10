@@ -207,7 +207,7 @@ const VOLCANO_DATA = {
     region: "KEPULAUAN SANGIHE • SULAWESI UTARA",
     lat: 3.1380,
     lon: 125.4910,
-    zoom: 11,
+    zoom: 9,
     defaultLevel: 2,
     defaultDir: 0,
     defaultReach: 0,
@@ -218,31 +218,34 @@ const VOLCANO_DATA = {
     corridors: [
       {
         id: "pelni-tahuna-siau",
-        name: "Koridor Kapal Tahuna – Siau (Mahengetang)",
+        name: "Koridor Kapal Tahuna – Siau",
         type: "Jalur Pelayaran Antar-Pulau (LineString)",
         geometryType: "Line",
         coords: [
-          [3.2450, 125.5150],
+          [3.6050, 125.4850],
+          [3.4200, 125.4880],
           [3.1420, 125.4930],
-          [3.0150, 125.4750]
+          [2.7650, 125.3750]
         ],
         reroutes: [
           {
             label: "Koridor Sekunder Terpetakan (Lintas Barat P. Kahakitang)",
             coords: [
-              [3.2450, 125.5150],
-              [3.1650, 125.3950],
-              [3.0450, 125.3900],
-              [3.0150, 125.4750]
+              [3.6050, 125.4850],
+              [3.4100, 125.3600],
+              [3.1450, 125.3350],
+              [2.9100, 125.3450],
+              [2.7650, 125.3750]
             ]
           },
           {
             label: "Koridor Cadangan Lintas Timur Laut",
             coords: [
-              [3.2450, 125.5150],
-              [3.1750, 125.5950],
-              [3.0550, 125.5850],
-              [3.0150, 125.4750]
+              [3.6050, 125.4850],
+              [3.4250, 125.6150],
+              [3.1400, 125.6450],
+              [2.9050, 125.5650],
+              [2.7650, 125.3750]
             ]
           }
         ]
@@ -253,18 +256,18 @@ const VOLCANO_DATA = {
         type: "Area Tangkap Tradisional (Polygon)",
         geometryType: "Polygon",
         coords: [
-          [3.1550, 125.4700],
-          [3.1550, 125.5150],
-          [3.1180, 125.5150],
-          [3.1180, 125.4700]
+          [3.1650, 125.4650],
+          [3.1650, 125.5200],
+          [3.1100, 125.5200],
+          [3.1100, 125.4650]
         ],
         reroutes: [
           {
             label: "Deviasi Darurat Zona Tangkap Timur Laut",
             coords: [
-              [3.1550, 125.5150],
-              [3.2100, 125.5750],
-              [3.2550, 125.6100]
+              [3.1650, 125.5200],
+              [3.2600, 125.6100],
+              [3.3400, 125.6500]
             ]
           }
         ]
