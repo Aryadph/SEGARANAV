@@ -297,9 +297,11 @@ const map = L.map("map", {
   attributionControl: true
 }).setView([-6.1021, 105.4230], 10);
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+// Basemap Esri World Topographic (Kontur Gunung, Elevasi & Pelabuhan Lengkap)
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 18,
-  attribution: "&copy; OpenStreetMap contributors | SEGARA-NAV",
+  maxNativeZoom: 15,
+  attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, USGS, Intermap | SEGARA-NAV",
   className: "ocean-dark-tiles"
 }).addTo(map);
 
