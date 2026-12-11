@@ -1,7 +1,10 @@
-// Dataset 3 Kategori Studi Kasus Gunung Api dengan Multi-Alternatif & Titik Safe Anchorage
+const API_BASE_URL = "http://127.0.0.1:8000/api";
+
+// Dataset 3 Kategori Studi Kasus Gunung Api (Struktur Koridor + Fallback Offline)
 const VOLCANO_DATA = {
   "anak-krakatau": {
     id: "anak-krakatau",
+    magmaCode: "KRA",
     name: "G. Anak Krakatau",
     category: "ISLAND",
     categoryLabel: "GUNUNG API PULAU",
@@ -114,6 +117,7 @@ const VOLCANO_DATA = {
   },
   "lewotobi": {
     id: "lewotobi",
+    magmaCode: "LEW",
     name: "G. Lewotobi Laki-laki",
     category: "COASTAL",
     categoryLabel: "DARAT PESISIR • DEKAT PELABUHAN",
@@ -201,6 +205,7 @@ const VOLCANO_DATA = {
   },
   "banua-wuhu": {
     id: "banua-wuhu",
+    magmaCode: "BAW",
     name: "G. Banua Wuhu",
     category: "SUBMARINE",
     categoryLabel: "GUNUNG API BAWAH LAUT",
@@ -289,7 +294,10 @@ let state = {
   ashDir: 75,
   ashReach: 22,
   activeReroutes: new Set(),
-  checkedPoint: null
+  checkedPoint: null,
+  liveMagmaInfo: null,
+  isSimulationOverride: false,
+  overpassRoutes: []
 };
 
 const map = L.map("map", {
@@ -297,17 +305,196 @@ const map = L.map("map", {
   attributionControl: true
 }).setView([-6.1021, 105.4230], 10);
 
-// Basemap Esri World Topographic (Kontur Gunung, Elevasi & Pelabuhan Lengkap)
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
   maxZoom: 18,
   maxNativeZoom: 15,
-  attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ, USGS, Intermap | SEGARA-NAV",
+  attribution: "Tiles &copy; Esri | Rute Laut &copy; OpenStreetMap Overpass | SEGARA-NAV",
   className: "ocean-dark-tiles"
 }).addTo(map);
 
 const layerGroup = L.layerGroup().addTo(map);
 let vesselMarker = null;
+let intrusionTimer = null;
 
+// ==========================================
+// PENARIKAN RUTE LAUT OTOMATIS (OVERPASS API)
+// ==========================================
+async function fetchOverpassCorridors(lat, lon, radiusKm = 55) {
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}/routes/overpass?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&radius_km=${radiusKm}`
+    );
+    if (!res.ok) throw new Error("Gagal mengambil data Overpass");
+    const json = await res.json();
+    const rawRoutes = Array.isArray(json.routes) ? json.routes : [];
+
+    state.overpassRoutes = rawRoutes.map((r) => ({
+      id: r.id,
+      name: r.name,
+      type: `${r.category} • Live OSM`,
+      geometryType: "Line",
+      coords: r.coords,
+      isOverpass: true,
+      reroutes: []
+    }));
+
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.saveSnapshot(state.volcanoId, {
+        level: state.level,
+        ashDir: state.ashDir,
+        ashReach: state.ashReach,
+        liveMagmaInfo: state.liveMagmaInfo,
+        overpassRoutes: state.overpassRoutes
+      });
+    }
+  } catch (err) {
+    console.info("[SEGARA-NAV] Overpass API tidak terjangkau:", err.message);
+  }
+  renderAll();
+}
+
+// ==========================================
+// SINKRONISASI DATA LIVE MAGMA (FASTAPI BACKEND)
+// ==========================================
+function parseMagmaDirection(vchOther, fallbackDeg) {
+  if (!vchOther) return fallbackDeg;
+  const text = vchOther.toLowerCase();
+  const dirMap = {
+    "north-northeast": 22.5,
+    "east-northeast": 67.5,
+    "east-southeast": 112.5,
+    "south-southeast": 157.5,
+    "south-southwest": 202.5,
+    "west-southwest": 247.5,
+    "west-northwest": 292.5,
+    "north-northwest": 337.5,
+    "northeast": 45,
+    "southeast": 135,
+    "southwest": 225,
+    "northwest": 315,
+    "north": 0,
+    "east": 90,
+    "south": 180,
+    "west": 270
+  };
+  const toMatch = text.match(/(?:to|toward|towards)\s+(?:the\s+)?([a-z]+(?:-[a-z]+)?)/);
+  if (toMatch && dirMap[toMatch[1]] !== undefined) {
+    return dirMap[toMatch[1]];
+  }
+  for (const [key, deg] of Object.entries(dirMap)) {
+    if (text.includes(key)) return deg;
+  }
+  return fallbackDeg;
+}
+
+function parseMagmaLevel(statusText, cuCode, fallbackLevel) {
+  const s = (statusText || "").toLowerCase();
+  if (s.includes("level iv") || s.includes("awas")) return 4;
+  if (s.includes("level iii") || s.includes("siaga")) return 3;
+  if (s.includes("level ii") || s.includes("waspada")) return 2;
+  if (s.includes("level i") || s.includes("normal")) return 1;
+
+  const cu = (cuCode || "").toUpperCase();
+  if (cu === "RED") return 4;
+  if (cu === "ORANGE") return 3;
+  if (cu === "YELLOW") return 2;
+  if (cu === "GREEN") return 1;
+  return fallbackLevel;
+}
+
+async function syncWithMagmaBackend(volcanoKey) {
+  const volcano = VOLCANO_DATA[volcanoKey];
+  if (!volcano) return;
+
+  state.liveMagmaInfo = null;
+  state.isSimulationOverride = false;
+
+  try {
+    const [statusRes, vonaRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/volcanoes/status`),
+      fetch(`${API_BASE_URL}/vona/filter?code=${encodeURIComponent(volcano.magmaCode)}`)
+    ]);
+
+    if (!statusRes.ok && !vonaRes.ok) throw new Error("Backend tidak merespons");
+
+    let liveStatusItem = null;
+    if (statusRes.ok) {
+      const statusJson = await statusRes.json();
+      const list = Array.isArray(statusJson.data) ? statusJson.data : [];
+      liveStatusItem = list.find(
+        (item) => String(item.code || item.code_ga || "").toUpperCase() === volcano.magmaCode
+      );
+    }
+
+    let latestVona = null;
+    if (vonaRes.ok) {
+      const vonaJson = await vonaRes.json();
+      const vonaList = Array.isArray(vonaJson.data) ? vonaJson.data : [];
+      latestVona = vonaList[0] || null;
+    }
+
+    if (liveStatusItem || latestVona) {
+      const rawStatusText = liveStatusItem?.status || liveStatusItem?.tingkat_aktivitas || "";
+      const rawCuCode = latestVona?.cu_code || "";
+      const resolvedLevel = parseMagmaLevel(rawStatusText, rawCuCode, volcano.defaultLevel);
+      const resolvedDir = parseMagmaDirection(latestVona?.vch_other, volcano.defaultDir);
+
+      let resolvedReach = volcano.defaultReach;
+      if (volcano.category === "SUBMARINE") {
+        resolvedReach = 0;
+      } else if (latestVona) {
+        const asl = Number(latestVona.vch_asl || 0);
+        if (asl > 0) {
+          resolvedReach = Math.min(45, Math.max(12, Math.round(asl / 40)));
+        } else if (!latestVona.vch_other) {
+          resolvedReach = 0;
+        }
+      }
+
+      state.level = resolvedLevel;
+      state.ashDir = Math.round(resolvedDir / 5) * 5;
+      state.ashReach = resolvedReach;
+      state.liveMagmaInfo = {
+        cuCode: rawCuCode || LEVEL_META[resolvedLevel].vona,
+        issued: latestVona?.issued || liveStatusItem?.updated_at || "Live MAGMA API",
+        vchOther: latestVona?.vch_other || ""
+      };
+
+      if (typeof SegaraOfflineGuard !== "undefined") {
+        SegaraOfflineGuard.saveSnapshot(volcanoKey, {
+          level: state.level,
+          ashDir: state.ashDir,
+          ashReach: state.ashReach,
+          liveMagmaInfo: state.liveMagmaInfo,
+          overpassRoutes: state.overpassRoutes
+        });
+      }
+    }
+  } catch (err) {
+    const cached =
+      typeof SegaraOfflineGuard !== "undefined"
+        ? SegaraOfflineGuard.loadSnapshot(volcanoKey)
+        : null;
+    if (cached) {
+      state.level = cached.level;
+      state.ashDir = cached.ashDir;
+      state.ashReach = cached.ashReach;
+      state.overpassRoutes = cached.overpassRoutes || [];
+      state.liveMagmaInfo = {
+        ...cached.liveMagmaInfo,
+        issued: `CACHE OFFLINE (${cached.savedAt})`
+      };
+    } else {
+      console.info("[SEGARA-NAV] Menggunakan dataset lokal:", err.message);
+    }
+  }
+
+  renderAll();
+}
+
+// ==========================================
+// KALKULASI SPASIAL & GEOFENCING
+// ==========================================
 function toLocalKm(lat, lon, refLat, refLon) {
   const kmLat = (lat - refLat) * 111.32;
   const kmLon = (lon - refLon) * (111.32 * Math.cos((refLat * Math.PI) / 180));
@@ -360,7 +547,6 @@ function isPointInAshSector(volcano, xKm, yKm, dirDeg, reachKm) {
   return diff <= 22.5;
 }
 
-// Evaluasi Geometri Generik (Dipakai untuk Rute Utama MAUPUN Jalur Alternatif)
 function evaluateGeometryStatus(volcano, coords) {
   const meta = LEVEL_META[state.level];
   const localPts = coords.map(([lat, lon]) => toLocalKm(lat, lon, volcano.lat, volcano.lon));
@@ -390,7 +576,6 @@ function evaluateGeometryStatus(volcano, coords) {
   return "SAFE";
 }
 
-// Evaluasi Berjenjang: Cek Jalur Utama -> Pilih Jalur Alternatif Terbaik yang Lolos Uji
 function evaluateCorridorCascade(volcano, corridor) {
   const primaryStatus = evaluateGeometryStatus(volcano, corridor.coords);
 
@@ -400,7 +585,6 @@ function evaluateCorridorCascade(volcano, corridor) {
       ...r,
       status: evaluateGeometryStatus(volcano, r.coords)
     }));
-    // Prioritaskan alternatif SAFE, jika tidak ada ambil WARNING, jika semua DANGER ambil yang pertama sebagai blocked
     bestReroute =
       scored.find((r) => r.status === "SAFE") ||
       scored.find((r) => r.status === "WARNING") ||
@@ -417,7 +601,9 @@ function evaluateCorridorCascade(volcano, corridor) {
         ? "PELABUHAN TERPAPAR ZONA BAHAYA / ABU PADAT. Tunda aktivitas sandar dan alihkan kapal ke pelabuhan cadangan."
         : "DILARANG MELINTAS. Rute memotong radius KRB atau jalur abu padat Level IV.";
 
-    if (allRoutesBlocked) {
+    if (corridor.isOverpass) {
+      advice += ` Jalur OpenStreetMap ini melintasi zona bahaya — Lakukan pengalihan lepas pantai (+5 mil laut) atau menuju ${volcano.safeAnchorage.name}.`;
+    } else if (allRoutesBlocked) {
       advice += ` SELURUH JALUR ALTERNATIF TERTUTUP BAHAYA — Tunda keberangkatan (Hold in Port) atau menuju ${volcano.safeAnchorage.name}.`;
     } else if (bestReroute.status === "WARNING") {
       advice += ` Dialihkan ke ${bestReroute.label} dengan status Waspada Hujan Abu (wajib radar & filter mesin).`;
@@ -442,7 +628,7 @@ function evaluateCorridorCascade(volcano, corridor) {
         ? "PELABUHAN DALAM SEKTOR HUJAN ABU. Siagakan protokol pembersihan dermaga & pandu kapal dengan radar kabut."
         : "POTENSI HUJAN ABU. Tutup ventilasi ruang mesin & filter udara, nyalakan radar navigasi dan lampu kabut.";
 
-    if (!allRoutesBlocked && bestReroute.status === "SAFE") {
+    if (!allRoutesBlocked && bestReroute && bestReroute.status === "SAFE") {
       advice += ` Tersedia opsi memutar bebas abu melalui ${bestReroute.label}.`;
     }
 
@@ -484,11 +670,17 @@ function updatePositionCheck(lat, lon, sourceLabel) {
   distEl.textContent = `${distKm.toFixed(1)} km`;
 
   if (inKrb) {
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.triggerAlarm("DANGER");
+    }
     badgeEl.className = "badge badge-danger";
     badgeEl.textContent =
       volcano.category === "SUBMARINE" ? "BAHAYA • ZONA EKSKLUSI BAWAH LAUT" : "BAHAYA • DI DALAM ZONA KRB";
-    coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Segera menjauh keluar radius bahaya (${meta.krbKm.toFixed(1)} km)!`;
+    coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>🚨 ALARM AKTIF! Segera menjauh keluar radius (${meta.krbKm.toFixed(1)} km) menuju <b>${volcano.safeAnchorage.name}</b>!`;
   } else if (inAsh) {
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.triggerAlarm("WARNING");
+    }
     badgeEl.className = "badge badge-warn";
     badgeEl.textContent = "WASPADA • DI DALAM SEKTOR ABU";
     coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Berada di jalur sebaran abu. Tutup intake mesin & kurangi kecepatan.`;
@@ -524,7 +716,14 @@ function renderAll() {
   lvlBadge.className = `badge ${meta.badgeClass}`;
   lvlBadge.textContent = meta.label;
 
-  document.getElementById("vonaCodeVal").textContent = isSubmarine ? "MARINE-ALERT" : meta.vona;
+  const activeVonaCode =
+    !state.isSimulationOverride && state.liveMagmaInfo?.cuCode
+      ? state.liveMagmaInfo.cuCode
+      : isSubmarine
+      ? "MARINE-ALERT"
+      : meta.vona;
+
+  document.getElementById("vonaCodeVal").textContent = activeVonaCode;
   document.getElementById("krbRadiusVal").textContent = `${meta.krbKm.toFixed(1)} km`;
   document.getElementById("ashMetricTitle").textContent = isSubmarine ? "Tipe Ancaman" : "Arah & Jarak Abu";
   document.getElementById("ashVectorVal").textContent = isSubmarine
@@ -534,6 +733,12 @@ function renderAll() {
   if (isSubmarine) {
     document.getElementById("volcanoSummary").textContent =
       `Gunung api bawah laut terpantau pada ${meta.label}. Radius eksklusi permukaan ${meta.krbKm.toFixed(1)} km diberlakukan untuk menghindari bualan gas asam, penurunan daya apung kapal, dan material batu apung.`;
+  } else if (!state.isSimulationOverride && state.liveMagmaInfo) {
+    const liveNote = state.liveMagmaInfo.vchOther
+      ? `Laporan VONA MAGMA (${state.liveMagmaInfo.issued}): ${state.liveMagmaInfo.vchOther}`
+      : `Data VONA MAGMA (${state.liveMagmaInfo.issued}): Tidak teramati kolom abu signifikan.`;
+    document.getElementById("volcanoSummary").textContent =
+      `${liveNote} Radius KRB ${meta.krbKm.toFixed(1)} km steril dari aktivitas pelayaran.`;
   } else {
     document.getElementById("volcanoSummary").textContent =
       state.ashReach > 0
@@ -543,7 +748,6 @@ function renderAll() {
 
   layerGroup.clearLayers();
 
-  // 1. Lingkaran KRB / Zona Eksklusi Bawah Laut
   L.circle([volcano.lat, volcano.lon], {
     radius: meta.krbKm * 1000,
     color: "#ef4444",
@@ -553,7 +757,6 @@ function renderAll() {
     fillOpacity: 0.22
   }).addTo(layerGroup);
 
-  // 2. Poligon Sektor Sebaran Abu VONA
   const ashCoords = buildAshPolygonLatLngs(volcano, state.ashDir, state.ashReach);
   if (ashCoords.length > 0) {
     L.polygon(ashCoords, {
@@ -564,7 +767,6 @@ function renderAll() {
     }).addTo(layerGroup);
   }
 
-  // 3. Marker Pusat Kawah
   const craterIcon = L.divIcon({
     className: "",
     html: '<div class="crater-marker"></div>',
@@ -575,14 +777,14 @@ function renderAll() {
     .addTo(layerGroup)
     .bindPopup(`<b>${volcano.name}</b> (${volcano.categoryLabel})<br>Status: ${meta.label}<br>Radius Bahaya: ${meta.krbKm.toFixed(1)} km`);
 
-  // 4. Evaluasi Berjenjang Koridor & Render UI
+  const combinedCorridors = [...volcano.corridors, ...state.overpassRoutes];
   const routeListEl = document.getElementById("routeList");
   routeListEl.innerHTML = "";
-  document.getElementById("routeCountLabel").textContent = `${volcano.corridors.length} Objek`;
+  document.getElementById("routeCountLabel").textContent = `${combinedCorridors.length} Objek`;
 
   let anyCorridorCompletelyBlocked = false;
 
-  volcano.corridors.forEach((corridor) => {
+  combinedCorridors.forEach((corridor) => {
     const evalRes = evaluateCorridorCascade(volcano, corridor);
     if (evalRes.status === "DANGER" && evalRes.allRoutesBlocked) {
       anyCorridorCompletelyBlocked = true;
@@ -604,11 +806,12 @@ function renderAll() {
     } else if (corridor.geometryType === "Line") {
       L.polyline(corridor.coords, {
         color: evalRes.color,
-        weight: 4.5,
-        opacity: isRerouteOn ? 0.35 : 0.92
+        weight: corridor.isOverpass ? 3.2 : 4.5,
+        dashArray: corridor.isOverpass ? "4, 4" : null,
+        opacity: isRerouteOn ? 0.35 : 0.9
       })
         .addTo(layerGroup)
-        .bindPopup(`<b>${corridor.name}</b><br>Status: ${evalRes.badge}`);
+        .bindPopup(`<b>${corridor.name}</b><br>Sumber: ${corridor.isOverpass ? "OpenStreetMap (Overpass)" : "Koridor Terkurasi"}<br>Status: ${evalRes.badge}`);
     } else {
       L.polygon(corridor.coords, {
         color: evalRes.color,
@@ -620,7 +823,6 @@ function renderAll() {
         .bindPopup(`<b>${corridor.name}</b><br>Status: ${evalRes.badge}`);
     }
 
-    // Gambar Jalur Alternatif yang Lolos Verifikasi Spasial
     if (isRerouteOn) {
       const altColor = evalRes.bestReroute.status === "WARNING" ? "#f59e0b" : "#00ffde";
       const altStatusLabel =
@@ -638,7 +840,9 @@ function renderAll() {
     item.className = "route-item";
     item.style.borderLeftColor = evalRes.color;
 
-    const subLabel = evalRes.allRoutesBlocked
+    const subLabel = corridor.isOverpass
+      ? "🌐 Jalur Feri / Pelayaran Otomatis OpenStreetMap"
+      : evalRes.allRoutesBlocked
       ? "⛔ Semua Opsi Koridor Alternatif Tertutup Dampak Erupsi"
       : evalRes.bestReroute
       ? `↳ Opsi Terpilih: ${evalRes.bestReroute.label}`
@@ -656,7 +860,7 @@ function renderAll() {
       <div class="route-advice">${evalRes.advice}</div>
     `;
 
-    if (evalRes.status !== "SAFE") {
+    if (evalRes.status !== "SAFE" && !corridor.isOverpass) {
       if (evalRes.allRoutesBlocked) {
         const blockedBox = document.createElement("div");
         blockedBox.className = "route-blocked-alert";
@@ -690,7 +894,6 @@ function renderAll() {
     routeListEl.appendChild(item);
   });
 
-  // 5. Jika Ada Koridor yang Semua Alternatifnya Tertutup, Tampilkan Titik Safe Anchorage di Peta
   if (anyCorridorCompletelyBlocked && volcano.safeAnchorage) {
     L.circleMarker(volcano.safeAnchorage.coords, {
       radius: 9,
@@ -746,6 +949,7 @@ function syncSimulatorUI() {
 
 document.querySelectorAll("[data-sim-level]").forEach((el) => {
   el.addEventListener("input", (e) => {
+    state.isSimulationOverride = true;
     state.level = Number(e.target.value);
     renderAll();
   });
@@ -753,6 +957,7 @@ document.querySelectorAll("[data-sim-level]").forEach((el) => {
 
 document.querySelectorAll("[data-sim-dir]").forEach((el) => {
   el.addEventListener("input", (e) => {
+    state.isSimulationOverride = true;
     state.ashDir = Number(e.target.value);
     renderAll();
   });
@@ -760,6 +965,7 @@ document.querySelectorAll("[data-sim-dir]").forEach((el) => {
 
 document.querySelectorAll("[data-sim-reach]").forEach((el) => {
   el.addEventListener("input", (e) => {
+    state.isSimulationOverride = true;
     state.ashReach = Number(e.target.value);
     renderAll();
   });
@@ -767,21 +973,72 @@ document.querySelectorAll("[data-sim-reach]").forEach((el) => {
 
 document.querySelectorAll("[data-sim-reset]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    state.level = 1;
-    state.ashReach = 0;
+    if (intrusionTimer) {
+      clearInterval(intrusionTimer);
+      intrusionTimer = null;
+    }
+    state.isSimulationOverride = false;
     state.activeReroutes.clear();
-    renderAll();
+    syncWithMagmaBackend(state.volcanoId);
   });
 });
 
 document.querySelectorAll("[data-sim-erupt]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const v = VOLCANO_DATA[state.volcanoId];
+    state.isSimulationOverride = true;
     state.level = 4;
     state.ashDir = v.defaultDir;
     state.ashReach = v.category === "SUBMARINE" ? 0 : 30;
     v.corridors.forEach((c) => state.activeReroutes.add(c.id));
     renderAll();
+  });
+});
+
+// ==========================================
+// DEMO 1-KLIK: SIMULASI KAPAL MASUK ZONA BAHAYA (WEB & PONSEL)
+// ==========================================
+document.querySelectorAll("[data-sim-vessel-intrusion]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.unlockAudioContext();
+      SegaraOfflineGuard.stopSatelliteTracking();
+    }
+    if (intrusionTimer) clearInterval(intrusionTimer);
+
+    const volcano = VOLCANO_DATA[state.volcanoId];
+    const meta = LEVEL_META[state.level];
+
+    const startKm = Math.max(meta.krbKm * 2.2, 9.0);
+    const endKm = Math.max(meta.krbKm * 0.55, 1.2);
+    const totalSteps = 6;
+    let step = 0;
+
+    if (window.innerWidth <= 900 && tabMonitor) {
+      tabMonitor.click();
+    }
+
+    map.setView([volcano.lat, volcano.lon], Math.max(volcano.zoom, 11));
+
+    intrusionTimer = setInterval(() => {
+      const progress = step / totalSteps;
+      const currentDistKm = startKm - (startKm - endKm) * progress;
+      const angleRad = (45 * Math.PI) / 180;
+      const [simLat, simLon] = fromLocalKm(
+        currentDistKm * Math.sin(angleRad),
+        currentDistKm * Math.cos(angleRad),
+        volcano.lat,
+        volcano.lon
+      );
+
+      updatePositionCheck(simLat, simLon, "Simulasi GPS Kapal (Live Track)");
+
+      step += 1;
+      if (step > totalSteps) {
+        clearInterval(intrusionTimer);
+        intrusionTimer = null;
+      }
+    }, 550);
   });
 });
 
@@ -811,6 +1068,10 @@ tabSimulator.addEventListener("click", () => {
 });
 
 document.getElementById("volcanoSelect").addEventListener("change", (e) => {
+  if (intrusionTimer) {
+    clearInterval(intrusionTimer);
+    intrusionTimer = null;
+  }
   state.volcanoId = e.target.value;
   const v = VOLCANO_DATA[state.volcanoId];
   state.level = v.defaultLevel;
@@ -818,6 +1079,7 @@ document.getElementById("volcanoSelect").addEventListener("change", (e) => {
   state.ashReach = v.defaultReach;
   state.activeReroutes.clear();
   state.checkedPoint = null;
+  state.overpassRoutes = [];
   if (vesselMarker) {
     map.removeLayer(vesselMarker);
     vesselMarker = null;
@@ -830,32 +1092,62 @@ document.getElementById("volcanoSelect").addEventListener("change", (e) => {
 
   map.setView([v.lat, v.lon], v.zoom);
   renderAll();
+  syncWithMagmaBackend(state.volcanoId);
+  fetchOverpassCorridors(v.lat, v.lon, 55);
 });
 
 map.on("click", (e) => {
+  if (intrusionTimer) {
+    clearInterval(intrusionTimer);
+    intrusionTimer = null;
+  }
   updatePositionCheck(e.latlng.lat, e.latlng.lng, "Titik Klik Peta");
 });
 
 document.getElementById("btnCheckGps").addEventListener("click", () => {
-  if (!navigator.geolocation) {
-    alert("Browser tidak mendukung HTML5 Geolocation.");
-    return;
+  if (intrusionTimer) {
+    clearInterval(intrusionTimer);
+    intrusionTimer = null;
   }
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude } = pos.coords;
-      map.setView([latitude, longitude], 10);
-      updatePositionCheck(latitude, longitude, "Posisi GPS Kapal");
-    },
-    () => {
-      const v = VOLCANO_DATA[state.volcanoId];
-      const demoLat = v.lat + 0.04;
-      const demoLon = v.lon + 0.05;
-      map.setView([demoLat, demoLon], 11);
-      updatePositionCheck(demoLat, demoLon, "Simulasi GPS Kapal");
-    },
-    { enableHighAccuracy: true, timeout: 6000 }
-  );
+
+  if (typeof SegaraOfflineGuard !== "undefined") {
+    SegaraOfflineGuard.startSatelliteTracking(
+      (coords) => {
+        const { lat, lon } = coords;
+        let nearestKey = state.volcanoId;
+        let nearestDist = Infinity;
+        for (const [key, v] of Object.entries(VOLCANO_DATA)) {
+          const { x, y } = toLocalKm(lat, lon, v.lat, v.lon);
+          const d = Math.hypot(x, y);
+          if (d < nearestDist) {
+            nearestDist = d;
+            nearestKey = key;
+          }
+        }
+
+        if (nearestKey !== state.volcanoId) {
+          state.volcanoId = nearestKey;
+          document.getElementById("volcanoSelect").value = nearestKey;
+          state.activeReroutes.clear();
+          syncWithMagmaBackend(nearestKey);
+        }
+
+        map.setView([lat, lon], 10);
+        updatePositionCheck(lat, lon, "GPS Satelit Offline (Live)");
+        fetchOverpassCorridors(lat, lon, 55);
+      },
+      () => {
+        const v = VOLCANO_DATA[state.volcanoId];
+        const [demoLat, demoLon] = fromLocalKm(3.0, 2.5, v.lat, v.lon);
+        map.setView([demoLat, demoLon], 11);
+        updatePositionCheck(demoLat, demoLon, "Simulasi GPS Satelit");
+      }
+    );
+  }
 });
 
+// Render awal instan + sinkronisasi live MAGMA API & Overpass API
+const initialVolcano = VOLCANO_DATA[state.volcanoId];
 renderAll();
+syncWithMagmaBackend(state.volcanoId);
+fetchOverpassCorridors(initialVolcano.lat, initialVolcano.lon, 55);

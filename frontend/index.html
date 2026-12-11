@@ -173,11 +173,21 @@
         <button type="button" class="btn-sim-erupt" data-sim-erupt>Simulasi Erupsi!</button>
       </div>
     </div>
+
+    <div class="sim-actions">
+        <button type="button" class="btn-sim-reset" data-sim-reset>Reset Normal</button>
+        <button type="button" class="btn-sim-erupt" data-sim-erupt>Simulasi Erupsi!</button>
+      </div>
+
+      <button type="button" class="btn-sim-danger-gps" data-sim-vessel-intrusion>
+        🚨 Simulasi Kapal Masuk Zona Bahaya (1-Klik)
+      </button>
   </template>
 
   <!-- Leaflet.js Script -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <!-- Logika Aplikasi Terpisah -->
+  <script src="./offline_guard.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
