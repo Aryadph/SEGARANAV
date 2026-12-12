@@ -14,7 +14,7 @@
 		<Nullable>enable</Nullable>
 
 		<!-- Display name -->
-		<ApplicationTitle>SEGARA-NAV</ApplicationTitle>
+		<ApplicationTitle>SEGARANAV</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>id.segaranav.app</ApplicationId>
@@ -37,6 +37,9 @@
  		<MauiSplashScreen Include="Resources\Splash\appicon.png" 
                     Color="#0B192C" 
                     BaseSize="180,180" />
+
+		<!-- 3. Aset Web Frontend (Wajib untuk file:///android_asset/wwwroot/index.html) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
 	</ItemGroup>
 
 	<ItemGroup>
