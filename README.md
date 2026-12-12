@@ -1,38 +1,3 @@
-Berdasarkan jawaban resmi panitia tersebut:
-
-1. **Semua bahan boleh dijadikan satu di dalam repositori GitHub** (link aplikasi web Vercel, link video demonstrasi Google Drive, berkas APK, serta dokumentasi singkat & daftar komponen), **asal di `README.md` diberi petunjuk lokasi/tautan yang jelas di bagian paling atas** agar juri langsung menemukannya dalam hitungan detik.
-2. **Di kolom pertanyaan "Demonstrasi" pada formulir pengumpulan**, kamu cukup menempelkan **URL Video Demonstrasi Google Drive** (pastikan aksesnya sudah diubah ke *"Anyone with the link / Siapa saja yang memiliki link"* agar juri tidak terkunci izin akses) beserta keterangan singkat cara mengaksesnya.
-
----
-
-### 1. Teks Jawaban Siap Salin untuk Kolom "Demonstrasi" di Formulir Panitia
-
-Salin dan tempel teks berikut ke kolom pertanyaan **Demonstrasi** pada formulir pengumpulan:
-
-> **Video Demonstrasi Singkat Aplikasi SEGARA-NAV (±2–3 Menit):**
-> `[https://drive.google.com/file/d/GANTI_DENGAN_ID_VIDEO_GOOGLE_DRIVE_KAMU/view?usp=sharing](https://drive.google.com/file/d/GANTI_DENGAN_ID_VIDEO_GOOGLE_DRIVE_KAMU/view?usp=sharing)` *(Pastikan izin akses Google Drive diset ke Publik / Siapa saja yang memiliki tautan)*
-> **Akses Uji Coba Langsung (Live Web & Aplikasi Android):**
-> * **Aplikasi Web Live (HTTPS):** `[https://GANTI-DENGAN-URL-VERCEL-KAMU.vercel.app](https://GANTI-DENGAN-URL-VERCEL-KAMU.vercel.app)`
-> * **Repositori & Paket Instalasi Android (`.apk`):** `[https://github.com/Aryadph/SEGARANAV](https://github.com/Aryadph/SEGARANAV)` (Berkas APK siap pasang tersedia pada folder `releases/` atau pada bagian paling atas `README.md`).
-> 
-> 
-> **Alur Demonstrasi di Dalam Video:**
-> 1. **00:00 – 00:35:** Gambaran masalah keselamatan pelayaran & peluncuran aplikasi native Android **SEGARA-NAV**.
-> 2. **00:35 – 01:15:** Pemantauan data aktivitas gunung api **MAGMA Indonesia (PVMBG)**, visualisasi radius KRB, sektor sebaran abu VONA, dan evaluasi otomatis status koridor pelayaran (*Aman / Waspada / Bahaya*) beserta jalur *rerouting* alternatif.
-> 3. **01:15 – 01:55:** Pengujian **Simulator Skenario Erupsi** (perubahan Level I–IV, arah angin, dan jangkauan abu) serta **Simulasi Kapal Masuk Zona Bahaya (1-Klik)** yang memicu peringatan visual, sirine audio, dan getaran perangkat.
-> 4. **01:55 – 02:30:** Pembuktian mode **Offline-First** (mematikan koneksi internet/data seluler di HP dan menunjukkan peta, poligon bahaya, serta pelacakan GPS satelit tetap berjalan normal menggunakan *cache* lokal).
-> 
-> 
-
----
-
-### 2. `README.md` Final yang Sudah Dilengkapi Petunjuk Lokasi Tiap Bahan di Bagian Atas
-
-Sesuai arahan panitia (*"Semua bahan pengumpulan bisa digabung ke dalam folder source code. Beri petunjuk lokasi letak tiap bahan tersebut di README.md"*), `README.md` di bawah ini sudah ditambahkan bagian **📌 Daftar Tautan & Lokasi Berkas Pengumpulan (Panduan Juri)** tepat di bagian paling atas, serta merapikan sintaks *markdown link* (`https://...` tanpa tanda kurung siku dobel yang salah).
-
-*(Sebelum menyalin, simpan file `id.segaranav.app-Signed.apk` ke dalam folder `releases/` di root proyek `D:\project SegaraNav\releases\` agar juri bisa langsung mengunduh APK-nya dari GitHub).*
-
-```markdown
 # 🌋 SEGARA-NAV
 
 **Sistem Navigasi Maritim & Peringatan Dini Bahaya Erupsi Gunung Api Berbasis Data MAGMA Indonesia (ESDM) dan GPS Satelit Offline-First**
