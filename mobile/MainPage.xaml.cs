@@ -7,7 +7,18 @@ public partial class MainPage : ContentPage
         InitializeComponent();
         Loaded += async (_, _) =>
         {
-            await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+            try
+            {
+                var status = await Permissions.CheckStatusAsync<Permissions.LocationWhenInUse>();
+                if (status != PermissionStatus.Granted)
+                {
+                    await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+                }
+            }
+            catch
+            {
+                // Abaikan error izin agar aplikasi tidak force close
+            }
         };
     }
 }

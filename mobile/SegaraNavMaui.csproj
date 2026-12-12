@@ -4,6 +4,7 @@
 		<TargetFrameworks>net8.0-android</TargetFrameworks>
 		<AndroidSdkDirectory>E:\AndroidSDK</AndroidSdkDirectory>
 		<JavaSdkDirectory>E:\AndroidSDK\jdk</JavaSdkDirectory>
+		<TrimMode>partial</TrimMode>
 
 		<OutputType>Exe</OutputType>
 		<RootNamespace>SegaraNavMaui</RootNamespace>
