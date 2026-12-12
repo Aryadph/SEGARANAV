@@ -1,139 +1,186 @@
+```markdown
 # 🌋 SEGARA-NAV
 
-**Sistem Peringatan Dini Pelayaran dan Nelayan Berbasis Data Aktivitas Gunung Api Pulau dan Sebaran Abu Vulkanik (VONA)**
+**Sistem Navigasi Maritim & Peringatan Dini Bahaya Erupsi Gunung Api Berbasis Data MAGMA Indonesia (ESDM) dan GPS Satelit Offline-First**
 
-Dikembangkan untuk **MAGMA API HACK 2026** — *Badan Geologi, Kementerian Energi dan Sumber Daya Mineral (ESDM)*.
+Dikembangkan untuk **MAGMA API Hackathon 2026** — *Pusat Vulkanologi dan Mitigasi Bencana Geologi (PVMBG), Badan Geologi, Kementerian Energi dan Sumber Daya Mineral (ESDM)*.
+
+> **Penafian (Disclaimer):** Informasi aktivitas gunung api pada aplikasi ini bersumber dari **MAGMA Indonesia, PVMBG**. Aplikasi ini merupakan purwarupa sistem pendukung keputusan navigasi maritim dan **bukan merupakan kanal peringatan resmi PVMBG / Badan Geologi / Kementerian ESDM**.
 
 ---
 
 ## 📖 Tentang Proyek
 
-Indonesia memiliki puluhan gunung api aktif yang berlokasi di pulau-pulau kecil maupun perairan laut (seperti **G. Anak Krakatau**, **G. Ruang**, dan **G. Karangetang**) yang dikelilingi jalur pelayaran penyeberangan antar-pulau, kapal logistik, serta zona tangkap nelayan tradisional. Saat terjadi erupsi, ancaman utama di perairan bukan hanya gelombang pasang, melainkan **hujan abu vulkanik** yang dapat menurunkan jarak pandang nakhoda hingga nol meter serta merusak sistem ventilasi dan mesin kapal.
+Indonesia memiliki puluhan gunung api aktif yang berada di pulau-pulau kecil, wilayah pesisir, maupun dasar laut (seperti **G. Anak Krakatau**, **G. Lewotobi Laki-laki**, dan **G. Banua Wuhu**) yang dikelilingi jalur pelayaran penyeberangan antar-pulau, koridor logistik, serta zona tangkap nelayan tradisional. Saat terjadi erupsi, ancaman utama di perairan meliputi sebaran **hujan abu vulkanik (VONA)** yang dapat menurunkan jarak pandang hingga nol meter serta merusak mesin kapal, maupun **zona eksklusi permukaan** akibat bualan gas beracun dan penurunan daya apung kapal pada gunung api bawah laut.
 
-**SEGARA-NAV** hadir sebagai sistem navigasi dan peringatan dini maritim berbasis geospasial yang menerjemahkan data teknis vulkanologi dari **API MAGMA Indonesia** menjadi peta zona bahaya perairan yang mudah dipahami, dilengkapi deteksi keamanan rute pelayaran secara otomatis (*geofencing*) dan rekomendasi jalur memutar (*rerouting*).
+**SEGARA-NAV** (*Maritime Volcanic-Ash & Hazard Early-Warning System*) hadir sebagai solusi navigasi dan peringatan dini maritim lintas platform (**Web & Aplikasi Native Android `.apk`**) yang mengintegrasikan API resmi **MAGMA Indonesia** dengan mesin analisis spasial dan arsitektur *offline-first* sehingga tetap berfungsi andal saat kapal berada di tengah laut lepas tanpa sinyal internet.
 
 ---
 
 ## ✨ Fitur Utama
 
-1. **Pantauan Gunung Api Kepulauan Real-Time**
-   Mengintegrasikan data tingkat aktivitas vulkanik (Level I Normal hingga Level IV Awas), radius Kawasan Rawan Bencana (KRB), ketinggian kolom abu, serta arah dan jangkauan sebaran abu dari laporan **VONA** (*Volcano Observatory Notice*).
-2. **Visualisasi Radius KRB & Poligon Sebaran Abu**
-   Memetakan lingkaran zona terlarang (KRB) di sekeliling pulau gunung api serta poligon sektor berbentuk kipas yang mengikuti arah angin sebaran hujan abu di atas perairan.
-3. **Pemetaan Koridor Pelayaran & Zona Nelayan**
-   Menampilkan jalur kapal penyeberangan antar-pulau, koridor logistik, dan area tangkap nelayan dalam format geospasial (`GeoJSON`).
-4. **Deteksi Keamanan Rute Otomatis (*Maritime Geofencing*)**
-   Menghitung irisan spasial antara garis rute kapal dengan lingkaran KRB maupun poligon sebaran abu menggunakan mesin geospasial server-side (`Shapely`), lalu menetapkan status keselamatan rute:
+1. **Integrasi Data Resmi MAGMA Indonesia & VONA**
+   Menarik data tingkat aktivitas gunung api (Level I Normal hingga Level IV Awas), radius Kawasan Rawan Bencana (KRB), serta arah dan jangkauan sebaran kolom abu vulkanik (*Volcano Observatory Notice for Aviation* / VONA) secara aman melalui server backend dengan mekanisme *token caching*.
+2. **Pemetaan Spasial & Layer Geohazard PVMBG**
+   Memvisualisasikan lingkaran zona terlarang KRB, poligon sektor kipas sebaran abu sesuai arah angin, serta zona eksklusi gunung api bawah laut di atas basemap **OpenStreetMap** (dan dukungan layer WMS Geohazard publik PVMBG).
+3. **Evaluasi Koridor Pelayaran & Zona Nelayan (*Maritime Geofencing*)**
+   Menghitung irisan spasial antara koridor pelayaran aktif, pelabuhan, dan area tangkap nelayan terhadap zona KRB maupun sektor abu menggunakan mesin geospasial (`Shapely`):
    - 🟢 **AMAN BERLAYAR:** Jalur berada di luar radius KRB dan zona sebaran abu.
-   - 🟡 **WASPADA ABU:** Jalur bersinggungan dengan potensi hujan abu tipis.
-   - 🔴 **BAHAYA • TUNDA:** Jalur memotong radius KRB atau berada di sektor abu padat Level IV.
-5. **Rekomendasi Rute Memutar (*Rerouting*) & Protokol Nakhoda**
-   Menampilkan opsi jalur alternatif di luar zona bahaya beserta panduan mitigasi cepat bagi awak kapal (perlindungan filter udara mesin, aktivasi radar navigasi, dan jarak aman minimal).
-6. **Cek Keamanan Posisi Mandiri (GPS & Klik Peta)**
-   Memanfaatkan **HTML5 Geolocation API** bawaan perangkat (serta interaksi klik langsung di peta) untuk menghitung jarak kapal ke pusat kawah dan memeriksa keamanan posisi nelayan secara instan.
-7. **Simulator Erupsi (*Live Demo Mode*)**
-   Panel kontrol interaktif untuk mensimulasikan perubahan status gunung api, arah angin, dan jangkauan kolom abu secara *real-time* saat pengujian maupun presentasi.
+   - 🟡 **WASPADA ABU:** Jalur bersinggungan dengan sektor potensi hujan abu.
+   - 🔴 **BAHAYA • TUNDA:** Jalur memotong radius KRB, zona eksklusi bawah laut, atau sektor abu Level IV.
+4. **Rekomendasi Rute Memutar (*Rerouting*) & Protokol Keselamatan**
+   Menyediakan jalur navigasi alternatif aman di luar poligon bahaya beserta panduan mitigasi taktis bagi nakhoda sesuai regulasi keselamatan maritim (SOLAS & UU No. 17/2008).
+5. **Arsitektur *Offline-First*, GPS Satelit & Alarm Peringatan Dini**
+   - **Offline Snapshot (`SegaraOfflineGuard`):** Menyimpan *cache* data vulkanik terbaru di perangkat sehingga peta, radius bahaya, dan evaluasi posisi tetap berjalan tanpa koneksi internet di tengah laut.
+   - **Pelacakan GPS Satelit Native:** Membaca koordinat satelit perangkat Android secara langsung dan dilengkapi fitur simulasi intrusi kapal masuk zona bahaya (1-klik) dengan **alarm sirine audio dan getaran otomatis**.
+6. **Simulator Skenario Erupsi (*Live Demo Mode*)**
+   Panel interaktif untuk mensimulasikan perubahan level aktivitas gunung api, arah angin sebaran abu, dan jangkauan kolom abu secara *real-time*.
 
 ---
 
-## 🛠️ Arsitektur & Tech Stack
+## 🛠️ Arsitektur & Komponen Perangkat Lunak
 
-| Komponen | Teknologi | Kegunaan |
-| :--- | :--- | :--- |
-| **Sumber Data Utama** | **API MAGMA Indonesia** | Data aktivitas gunung api pulau, radius KRB, dan laporan sebaran abu VONA |
-| **Backend & API Server** | **Python 3.10+, FastAPI, Uvicorn** | Penarikan data API MAGMA, manajemen kredensial, *caching*, dan REST API internal |
-| **Geospatial Engine** | **Shapely** | Perhitungan irisan poligon abu, radius KRB, jarak kawah, dan status rute kapal |
-| **Frontend & Peta** | **HTML5, CSS3, JavaScript, Leaflet.js** | Antarmuka maritim responsif & visualisasi peta interaktif bebas biaya *API Key* |
-| **Pelacakan Lokasi** | **HTML5 Geolocation API** | Pembacaan koordinat GPS perangkat kapal/nelayan secara langsung di browser |
+Sesuai ketentuan kompetisi MAGMA API Hackathon 2026, seluruh komponen runtime yang digunakan berbasis *open-source* dan SDK resmi platform:
+
+| Komponen / Library | Versi | Peran dalam Sistem | Sumber / Repositori | Lisensi |
+| :--- | :--- | :--- | :--- | :--- |
+| **Python** | `3.10+` | Runtime server backend | `python.org` | PSF License (Open Source) |
+| **FastAPI** | `0.115.x` | REST API server, proxy aman API MAGMA, & *token caching* | `github.com/tiangolo/fastapi` | MIT License |
+| **Uvicorn** | `0.32.x` | ASGI web server untuk FastAPI | `github.com/encode/uvicorn` | BSD-3-Clause License |
+| **Shapely** | `2.0.x` | Mesin analisis geospasial & *maritime geofencing* | `github.com/shapely/shapely` | BSD-3-Clause License |
+| **HTTPX / Requests** | `0.27.x` | Klien HTTP asinkron ke API MAGMA ESDM | `github.com/encode/httpx` | BSD-3-Clause License |
+| **Leaflet.js** | `1.9.4` | Pustaka rendering peta interaktif sisi klien | `leafletjs.com` | BSD-2-Clause License |
+| **OpenStreetMap & Overpass** | `ODbL` | Basemap peta maritim & data spasial pelabuhan | `openstreetmap.org` | Open Database License (ODbL) |
+| **.NET 8 SDK & .NET MAUI** | `8.0` | Pembungkus aplikasi native Android (`.apk`) & izin GPS WebView | `github.com/dotnet/maui` | MIT License |
+| **Android Platform API** | `API 34` | Izin lokasi satelit (`ACCESS_FINE_LOCATION`) & WebView native | Android SDK (Google) | Apache-2.0 / Platform SDK |
 
 ---
 
 ## 📁 Struktur Direktori
 
 ```text
-SEGARA-NAV/
+SEGARANAV/
 ├── backend/
-│   ├── main.py              # Entry point FastAPI & endpoint REST API
+│   ├── main.py              # Entry point FastAPI, manajemen token MAGMA, & REST API
 │   ├── geo_engine.py        # Logika geofencing maritim berbasis Shapely
-│   ├── magma_client.py      # Klien pengambil data API MAGMA Indonesia & fallback mock
-│   ├── mock_magma.json      # Dataset simulasi gunung api pulau & VONA
-│   └── requirements.txt     # Daftar dependensi Python
+│   ├── magma_client.py      # Klien API MAGMA Indonesia & dataset fallback
+│   ├── requirements.txt     # Daftar dependensi Python
+│   └── vercel.json          # Konfigurasi deployment serverless HTTPS di Vercel
 ├── frontend/
-│   ├── index.html           # Antarmuka utama peta maritim & simulator erupsi
-│   ├── style.css            # Styling tema maritim responsif
-│   └── app.js               # Logika interaksi peta Leaflet, GPS, & integrasi backend
-├── .env.example             # Template konfigurasi environment variable
-├── .gitignore
+│   ├── index.html           # Antarmuka utama peta maritim, atribusi PVMBG, & simulator
+│   ├── style.css            # Styling tema maritim responsif (Desktop & Mobile)
+│   ├── script.js            # Logika peta Leaflet, GPS, evaluasi rute, & API client
+│   ├── offline_guard.js     # Manajemen cache offline-first & alarm sirine/getar
+│   └── logo.png             # Identitas visual radar kompas SEGARA-NAV
+├── mobile/
+│   ├── Platforms/Android/   # Konfigurasi AndroidManifest.xml & GeoWebChromeClient GPS
+│   ├── Resources/           # Ikon aplikasi & Splash Screen native Android
+│   └── SegaraNavMaui.csproj # Konfigurasi proyek .NET 8 MAUI Android
+├── .env.example             # Template konfigurasi environment variable (tanpa kredensial)
+├── .gitignore               # Perlindungan kredensial (.env) dan artefak build
 └── README.md
+
 ```
 
 ---
 
-## 🚀 Cara Menjalankan Proyek Secara Lokal
+## 🚀 Cara Menjalankan & Membangun Aplikasi
 
 ### 1. Kloning Repositori
+
 ```bash
-git clone [https://github.com/KulkasBack/SEGARA-NAV.git](https://github.com/KulkasBack/SEGARA-NAV.git)
-cd SEGARA-NAV
+git clone [https://github.com/Aryadph/SEGARANAV.git](https://github.com/Aryadph/SEGARANAV.git)
+cd SEGARANAV
+
 ```
 
-### 2. Konfigurasi Environment Variable
-Salin file `.env.example` menjadi `.env` di folder utama atau `backend/`, lalu sesuaikan kredensial API MAGMA:
+### 2. Konfigurasi Environment Variable (Backend)
+
+Salin berkas `.env.example` menjadi `.env` di dalam folder `backend/` (kredensial wajib disimpan hanya di sisi server dan tidak pernah disertakan pada kode frontend maupun repositori publik):
+
 ```bash
-cp .env.example .env
+cp .env.example backend/.env
+
 ```
 
-Isi konfigurasi pada `.env`:
+Isi variabel pada `backend/.env`:
+
 ```env
 MAGMA_API_URL=[https://api-magma.esdm.go.id/v1](https://api-magma.esdm.go.id/v1)
-MAGMA_API_KEY=masukkan_api_key_magma_anda
-USE_MOCK_DATA=true
-```
-> **Catatan:** Setel `USE_MOCK_DATA=false` untuk menarik data langsung dari server API MAGMA Indonesia, atau `true` saat menguji skenario simulasi lokal.
+MAGMA_APP_ID=masukkan_app_id_panitia
+MAGMA_SECRET_KEY=masukkan_secret_key_panitia
+USE_MOCK_DATA=false
 
-### 3. Jalankan Backend (FastAPI)
+```
+
+### 3. Menjalankan Server Backend (FastAPI)
+
 ```bash
 cd backend
 python -m venv venv
 
-# Aktifkan virtual environment:
-# Windows:
-venv\Scripts\activate
-# Linux / macOS:
-source venv/bin/activate
+# Aktifkan virtual environment (Windows PowerShell):
+venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
-Server backend akan berjalan di `http://127.0.0.1:8000` (dokumentasi interaktif Swagger tersedia di `http://127.0.0.1:8000/docs`).
 
-### 4. Jalankan Frontend
-Buka terminal baru pada direktori `frontend/`, lalu jalankan server statis lokal (diperlukan agar fitur `navigator.geolocation` GPS diizinkan oleh browser):
+```
+
+Server berjalan pada `http://127.0.0.1:8000` (atau pada endpoint HTTPS produksi di **Vercel**).
+
+### 4. Menjalankan Versi Web (Frontend)
+
 ```bash
 cd frontend
 python -m http.server 5500
+
 ```
-Akses aplikasi melalui browser di **`http://localhost:5500`**.
+
+Buka **`http://localhost:5500`** melalui browser.
+
+### 5. Membangun Aplikasi Native Android (`.apk`)
+
+Pastikan aset `frontend/` telah disinkronkan ke `mobile/Resources/Raw/wwwroot/`, lalu kompilasi APK rilis menggunakan .NET 8 SDK:
+
+```powershell
+Copy-Item -Path "frontend\*" -Destination "mobile\Resources\Raw\wwwroot\" -Recurse -Force
+dotnet publish mobile\SegaraNavMaui.csproj -f net8.0-android -c Release -p:AndroidPackageFormat=apk -p:AcceptAndroidSDKLicenses=true
+
+```
+
+Berkas instalasi akan dihasilkan di `mobile/bin/Release/net8.0-android/publish/id.segaranav.app-Signed.apk`.
 
 ---
 
-## 🔌 Ringkasan Endpoint API Internal
+## 🔒 Keamanan & Kepatuhan Teknis
 
-| Method | Endpoint | Deskripsi |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Memeriksa status server dan mode sumber data (`live` atau `mock`) |
-| `GET` | `/api/volcanoes` | Mengambil daftar gunung api pulau, status VONA, dan hasil evaluasi koridor pelayaran |
-| `POST` | `/api/simulate` | Mengevaluasi ulang status rute berdasarkan parameter simulasi level, arah angin, dan jangkauan abu |
-| `POST` | `/api/check-point` | Mengecek jarak dan status keamanan koordinat kapal/nelayan (`lat`, `lng`) terhadap zona bahaya |
+* **Perlindungan Kredensial & Batas Token:** `MAGMA_APP_ID` dan `MAGMA_SECRET_KEY` disimpan eksklusif pada *Environment Variables* server (Vercel) melalui koneksi **HTTPS**. Backend menerapkan penyimpanan sementara (*caching*) untuk *Bearer Token* sehingga permintaan autentikasi tidak melebihi batas maksimal 1 kali per jam dan tidak ada *polling* agresif.
+* **Audit Kerentanan Dependensi:** Seluruh pustaka Python pada `backend/requirements.txt` telah diperiksa menggunakan **`pip-audit`** tanpa ditemukan kerentanan kritis (*0 known vulnerabilities*).
 
 ---
 
-## 👥 Tim Pengembang — The Blackest Anomaly
+## 🤖 Pengungkapan Penggunaan Asisten Kecerdasan Artifisial (AI)
 
-**Program Studi Teknik Informatika — Fakultas Teknik dan Teknologi Kemaritiman (FTTK)**  
+Sesuai Ketentuan Teknis Bagian 9 MAGMA API Hackathon 2026, tim mengungkapkan penggunaan asisten AI selama proses pengembangan:
+
+* **Asisten AI yang Digunakan:** Google Gemini.
+* **Kegunaan:** Membantu perancangan arsitektur komunikasi REST API antara frontend dan backend FastAPI, penulisan modul penyimpanan lokal *offline-first* (`offline_guard.js`), konfigurasi izin geolokasi pada WebView Android `.NET MAUI` (`MainActivity.cs`), serta penyusunan dokumentasi teknis.
+* Seluruh logika bisnis, integrasi geospasial, desain antarmuka, pengujian lapangan, dan validasi akhir kode sumber telah ditinjau, diuji, dan dipertanggungjawabkan sepenuhnya oleh anggota tim.
+
+---
+
+## 👥 Tim Pengembang — The Blackest Anomaly V2
+
+**Program Studi Teknik Informatika — Fakultas Teknik dan Teknologi Kemaritiman (FTTK)**
+
 **Universitas Maritim Raja Ali Haji (UMRAH)**
 
-- **Arya Dwiputra Handika** (`2501020086`) 
-- **Adey Devana** (`2501020082`)
-- **Rizqi Wijaya** (`2501020093`) 
-- **Oza Fahrurozi** (`2501020084`) 
+* **Arya Dwiputra Handika** (`2501020086`) 
+* **Adey Devana** (`2501020082`) 
+* **Rizqi Wijaya** (`2501020093`) 
+* **Oza Fahrurozi** (`2501020084`) 
+
+```
+
+```
