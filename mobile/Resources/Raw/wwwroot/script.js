@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+const API_BASE_URL = "https://segaranav-api.vercel.app";
 
 // Dataset 3 Kategori Studi Kasus Gunung Api (Struktur Koridor + Fallback Offline)
 const VOLCANO_DATA = {
