@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SEGARA-NAV — Navigasi Maritim & Mitigasi Erupsi Gunung Api</title>
+
+  <!-- Leaflet.js CSS (100% Open-Source Tanpa API Key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Stylesheet Terpisah -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Utama -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">⚓</div>
+        <div>
+          <div class="brand-title">SEGARA<span>-NAV</span></div>
+          <div class="brand-sub">Sistem Navigasi Maritim & Mitigasi Vulkanik • MAGMA ESDM</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <select id="volcanoSelect" class="select-volcano" aria-label="Pilih Gunung Api">
+          <option value="anak-krakatau">G. Anak Krakatau (Pulau)</option>
+          <option value="lewotobi">G. Lewotobi Laki-laki (Pesisir)</option>
+          <option value="banua-wuhu">G. Banua Wuhu (Bawah Laut)</option>
+        </select>
+        <button id="btnCheckGps" class="btn-gps" type="button">◎ Cek GPS</button>
+      </div>
+    </header>
+
+    <!-- Area Kerja Utama -->
+    <main class="workspace">
+      <!-- Kanvas Peta Maritim -->
+      <section class="map-stage">
+        <div id="map"></div>
+
+        <!-- Legenda Peta -->
+        <div class="map-legend">
+          <span class="legend-item"><i class="dot" style="background:#ef4444;"></i>Zona KRB / Eksklusi</span>
+          <span class="legend-item"><i class="dot" style="background:#f59e0b;"></i>Sektor Abu VONA</span>
+          <span class="legend-item"><i class="dot" style="background:#10b981;"></i>Rute / Pelabuhan Aman</span>
+          <span class="legend-item"><i class="dot" style="background:#00ffde;"></i>Jalur Alternatif</span>
+        </div>
+
+        <!-- Panel Simulator Mengambang (Khusus Desktop >= 1024px, Default Diciutkan) -->
+        <aside id="desktopFloatingSim" class="desktop-floating-sim collapsed">
+          <div class="card-header" style="margin-bottom:0;">
+            <span class="card-label">● Simulator Erupsi (Demo)</span>
+            <button id="btnToggleDesktopSim" class="btn-collapse" type="button">Buka Panel</button>
+          </div>
+          <div class="sim-body" style="margin-top:10px;" id="desktopSimMount"></div>
+        </aside>
+      </section>
+
+      <!-- Panel Telemetri & Rute -->
+      <aside class="control-drawer">
+        <!-- Tab Khusus Layar HP & Tablet -->
+        <div class="mobile-tabs">
+          <button id="tabMonitor" class="tab-btn active" type="button">Pantauan & Rute</button>
+          <button id="tabSimulator" class="tab-btn" type="button">Simulator Erupsi</button>
+        </div>
+
+        <div class="drawer-scroll">
+          <!-- Tab 1: Pantauan Gunung Api, Posisi Kapal & Status Rute -->
+          <div id="monitorSection" class="panel-section">
+            <!-- Kartu Status Gunung Api -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-label" id="volcanoRegion">SELAT SUNDA</span>
+                <span class="badge badge-warn" id="volcanoLevelBadge">LEVEL III (SIAGA)</span>
+              </div>
+              <div class="volcano-title-row">
+                <div class="volcano-name" id="volcanoName">G. Anak Krakatau</div>
+                <span class="type-pill" id="volcanoTypePill">GUNUNG API PULAU</span>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="metric-box">
+                  <div class="metric-title">Kode VONA</div>
+                  <div class="metric-val" id="vonaCodeVal">ORANGE</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-title">Radius Bahaya</div>
+                  <div class="metric-val" id="krbRadiusVal">5.0 km</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-title" id="ashMetricTitle">Arah & Jarak Abu</div>
+                  <div class="metric-val" id="ashVectorVal">075° / 22 km</div>
+                </div>
+              </div>
+              <p class="summary-text" id="volcanoSummary"></p>
+            </div>
+
+            <!-- Kartu Cek Keamanan Posisi Mandiri -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-label">Cek Keamanan Posisi Kapal</span>
+                <span class="sub-tag">GPS / KLIK PETA</span>
+              </div>
+              <div class="pos-status-row">
+                <span class="badge badge-safe" id="posStatusBadge">AMAN • DI LUAR ZONA BAHAYA</span>
+                <strong class="pos-distance" id="posDistanceText">-- km</strong>
+              </div>
+              <div class="pos-coord-text" id="posCoordText">
+                Klik titik mana saja di perairan pada peta atau tekan tombol <b>Cek GPS</b> di atas.
+              </div>
+            </div>
+
+            <!-- Daftar Status Pelabuhan, Koridor Pelayaran & Zona Nelayan -->
+            <div class="card">
+              <div class="card-header">
+                <span class="card-label">Pelabuhan, Koridor & Zona Nelayan</span>
+                <span class="sub-tag" id="routeCountLabel">3 Objek</span>
+              </div>
+              <div class="route-list" id="routeList"></div>
+              <div class="maritime-disclaimer">
+                <b>Catatan Regulasi Maritim (SOLAS & UU No. 17/2008):</b> Jalur alternatif mengutamakan koridor pelayaran sekunder terpetakan sebagai panduan taktis penghindaran zona bahaya. Nakhoda wajib tetap memantau batimetri kapal serta Maklumat Pelayaran (<i>Notice to Mariners</i>) dari Syahbandar setempat.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Simulator Erupsi untuk Layar HP/Tablet -->
+          <div id="simulatorSidebarSection" class="panel-section hidden-mobile">
+            <div class="card">
+              <div class="card-header">
+                <span class="card-label">● Simulator Erupsi (Live Demo)</span>
+              </div>
+              <div id="mobileSimMount"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Template Kontrol Simulator -->
+  <template id="simulatorControlsTemplate">
+    <div>
+      <div class="sim-group">
+        <div class="sim-label-row">
+          <span>Status Gunung Api</span>
+          <span class="sim-val" data-sim-level-text>LEVEL III (SIAGA)</span>
+        </div>
+        <input type="range" min="1" max="4" step="1" value="3" data-sim-level />
+      </div>
+
+      <div class="sim-group" data-ash-controls>
+        <div class="sim-label-row">
+          <span>Arah Sebaran Abu (Angin)</span>
+          <span class="sim-val" data-sim-dir-text>075° (Timur-Timur Laut)</span>
+        </div>
+        <input type="range" min="0" max="355" step="5" value="75" data-sim-dir />
+      </div>
+
+      <div class="sim-group" data-ash-controls>
+        <div class="sim-label-row">
+          <span>Jangkauan Hujan Abu</span>
+          <span class="sim-val" data-sim-reach-text>22 km</span>
+        </div>
+        <input type="range" min="0" max="45" step="1" value="22" data-sim-reach />
+      </div>
+
+      <div class="submarine-note" data-submarine-note style="display:none;">
+        Mode <b>Gunung Api Bawah Laut</b>: Sebaran abu atmosfer non-aktif. Zona bahaya berupa lingkaran eksklusi permukaan (risiko bualan gas beracun, penurunan daya apung kapal, & batu apung).
+      </div>
+
+      <div class="sim-actions">
+        <button type="button" class="btn-sim-reset" data-sim-reset>Reset Normal</button>
+        <button type="button" class="btn-sim-erupt" data-sim-erupt>Simulasi Erupsi!</button>
+      </div>
+    </div>
+
+    <div class="sim-actions">
+        <button type="button" class="btn-sim-reset" data-sim-reset>Reset Normal</button>
+        <button type="button" class="btn-sim-erupt" data-sim-erupt>Simulasi Erupsi!</button>
+      </div>
+
+      <button type="button" class="btn-sim-danger-gps" data-sim-vessel-intrusion>
+        🚨 Simulasi Kapal Masuk Zona Bahaya (1-Klik)
+      </button>
+  </template>
+
+  <!-- Leaflet.js Script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Logika Aplikasi Terpisah -->
+  <script src="./offline_guard.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

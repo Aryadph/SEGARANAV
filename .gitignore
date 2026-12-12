@@ -7,3 +7,11 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# .NET MAUI build & binary outputs
+mobile/bin/
+mobile/obj/
+*.apk
+*.aab
+*.user
+.vs/
