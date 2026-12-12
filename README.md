@@ -1,3 +1,37 @@
+Berdasarkan jawaban resmi panitia tersebut:
+
+1. **Semua bahan boleh dijadikan satu di dalam repositori GitHub** (link aplikasi web Vercel, link video demonstrasi Google Drive, berkas APK, serta dokumentasi singkat & daftar komponen), **asal di `README.md` diberi petunjuk lokasi/tautan yang jelas di bagian paling atas** agar juri langsung menemukannya dalam hitungan detik.
+2. **Di kolom pertanyaan "Demonstrasi" pada formulir pengumpulan**, kamu cukup menempelkan **URL Video Demonstrasi Google Drive** (pastikan aksesnya sudah diubah ke *"Anyone with the link / Siapa saja yang memiliki link"* agar juri tidak terkunci izin akses) beserta keterangan singkat cara mengaksesnya.
+
+---
+
+### 1. Teks Jawaban Siap Salin untuk Kolom "Demonstrasi" di Formulir Panitia
+
+Salin dan tempel teks berikut ke kolom pertanyaan **Demonstrasi** pada formulir pengumpulan:
+
+> **Video Demonstrasi Singkat Aplikasi SEGARA-NAV (±2–3 Menit):**
+> `[https://drive.google.com/file/d/GANTI_DENGAN_ID_VIDEO_GOOGLE_DRIVE_KAMU/view?usp=sharing](https://drive.google.com/file/d/GANTI_DENGAN_ID_VIDEO_GOOGLE_DRIVE_KAMU/view?usp=sharing)` *(Pastikan izin akses Google Drive diset ke Publik / Siapa saja yang memiliki tautan)*
+> **Akses Uji Coba Langsung (Live Web & Aplikasi Android):**
+> * **Aplikasi Web Live (HTTPS):** `[https://GANTI-DENGAN-URL-VERCEL-KAMU.vercel.app](https://GANTI-DENGAN-URL-VERCEL-KAMU.vercel.app)`
+> * **Repositori & Paket Instalasi Android (`.apk`):** `[https://github.com/Aryadph/SEGARANAV](https://github.com/Aryadph/SEGARANAV)` (Berkas APK siap pasang tersedia pada folder `releases/` atau pada bagian paling atas `README.md`).
+> 
+> 
+> **Alur Demonstrasi di Dalam Video:**
+> 1. **00:00 – 00:35:** Gambaran masalah keselamatan pelayaran & peluncuran aplikasi native Android **SEGARA-NAV**.
+> 2. **00:35 – 01:15:** Pemantauan data aktivitas gunung api **MAGMA Indonesia (PVMBG)**, visualisasi radius KRB, sektor sebaran abu VONA, dan evaluasi otomatis status koridor pelayaran (*Aman / Waspada / Bahaya*) beserta jalur *rerouting* alternatif.
+> 3. **01:15 – 01:55:** Pengujian **Simulator Skenario Erupsi** (perubahan Level I–IV, arah angin, dan jangkauan abu) serta **Simulasi Kapal Masuk Zona Bahaya (1-Klik)** yang memicu peringatan visual, sirine audio, dan getaran perangkat.
+> 4. **01:55 – 02:30:** Pembuktian mode **Offline-First** (mematikan koneksi internet/data seluler di HP dan menunjukkan peta, poligon bahaya, serta pelacakan GPS satelit tetap berjalan normal menggunakan *cache* lokal).
+> 
+> 
+
+---
+
+### 2. `README.md` Final yang Sudah Dilengkapi Petunjuk Lokasi Tiap Bahan di Bagian Atas
+
+Sesuai arahan panitia (*"Semua bahan pengumpulan bisa digabung ke dalam folder source code. Beri petunjuk lokasi letak tiap bahan tersebut di README.md"*), `README.md` di bawah ini sudah ditambahkan bagian **📌 Daftar Tautan & Lokasi Berkas Pengumpulan (Panduan Juri)** tepat di bagian paling atas, serta merapikan sintaks *markdown link* (`https://...` tanpa tanda kurung siku dobel yang salah).
+
+*(Sebelum menyalin, simpan file `id.segaranav.app-Signed.apk` ke dalam folder `releases/` di root proyek `D:\project SegaraNav\releases\` agar juri bisa langsung mengunduh APK-nya dari GitHub).*
+
 ```markdown
 # 🌋 SEGARA-NAV
 
@@ -6,6 +40,21 @@
 Dikembangkan untuk **MAGMA API Hackathon 2026** — *Pusat Vulkanologi dan Mitigasi Bencana Geologi (PVMBG), Badan Geologi, Kementerian Energi dan Sumber Daya Mineral (ESDM)*.
 
 > **Penafian (Disclaimer):** Informasi aktivitas gunung api pada aplikasi ini bersumber dari **MAGMA Indonesia, PVMBG**. Aplikasi ini merupakan purwarupa sistem pendukung keputusan navigasi maritim dan **bukan merupakan kanal peringatan resmi PVMBG / Badan Geologi / Kementerian ESDM**.
+
+---
+
+## 📌 Daftar Tautan & Lokasi Berkas Pengumpulan (Panduan Juri)
+
+Seluruh komponen dan materi pendukung pengumpulan **SEGARA-NAV** terintegrasi di dalam repositori ini dengan rincian akses berikut:
+
+| No | Bahan Pengumpulan | Lokasi / Tautan Akses | Keterangan |
+| :---: | :--- | :--- | :--- |
+| **1** | **Aplikasi Web Live (HTTPS)** | [Buka Aplikasi Web SEGARA-NAV](https://GANTI-DENGAN-URL-VERCEL-KAMU.vercel.app) | Deployment produksi di Vercel dengan koneksi HTTPS & integrasi backend FastAPI. |
+| **2** | **Video Demonstrasi Singkat** | [Tonton Video Demo (Google Drive)](https://drive.google.com/file/d/GANTI_DENGAN_ID_VIDEO_GOOGLE_DRIVE_KAMU/view?usp=sharing) | Video panduan singkat (±2–3 menit) mencakup pemantauan MAGMA, *rerouting*, alarm bahaya, & mode *offline*. |
+| **3** | **Aplikasi Native Android (`.apk`)** | `releases/id.segaranav.app-Signed.apk` | Paket instalasi Android (.NET 8 MAUI) siap pasang dengan akses GPS satelit native. |
+| **4** | **Dokumentasi Singkat Aplikasi** | Bagian **Tentang Proyek** & **Fitur Utama** di bawah | Penjelasan masalah, solusi arsitektur *offline-first*, dan alur kerja sistem. |
+| **5** | **Daftar Komponen & Dependensi** | Bagian **Arsitektur & Komponen Perangkat Lunak** di bawah | Rincian seluruh *library open-source*, versi, sumber resmi, serta jenis lisensi. |
+| **6** | **Source Code Lengkap** | Folder `backend/`, `frontend/`, dan `mobile/` | Kode sumber backend FastAPI + Shapely, antarmuka Leaflet.js, dan proyek Android MAUI. |
 
 ---
 
@@ -44,14 +93,14 @@ Sesuai ketentuan kompetisi MAGMA API Hackathon 2026, seluruh komponen runtime ya
 
 | Komponen / Library | Versi | Peran dalam Sistem | Sumber / Repositori | Lisensi |
 | :--- | :--- | :--- | :--- | :--- |
-| **Python** | `3.10+` | Runtime server backend | `python.org` | PSF License (Open Source) |
-| **FastAPI** | `0.115.x` | REST API server, proxy aman API MAGMA, & *token caching* | `github.com/tiangolo/fastapi` | MIT License |
-| **Uvicorn** | `0.32.x` | ASGI web server untuk FastAPI | `github.com/encode/uvicorn` | BSD-3-Clause License |
-| **Shapely** | `2.0.x` | Mesin analisis geospasial & *maritime geofencing* | `github.com/shapely/shapely` | BSD-3-Clause License |
-| **HTTPX / Requests** | `0.27.x` | Klien HTTP asinkron ke API MAGMA ESDM | `github.com/encode/httpx` | BSD-3-Clause License |
-| **Leaflet.js** | `1.9.4` | Pustaka rendering peta interaktif sisi klien | `leafletjs.com` | BSD-2-Clause License |
-| **OpenStreetMap & Overpass** | `ODbL` | Basemap peta maritim & data spasial pelabuhan | `openstreetmap.org` | Open Database License (ODbL) |
-| **.NET 8 SDK & .NET MAUI** | `8.0` | Pembungkus aplikasi native Android (`.apk`) & izin GPS WebView | `github.com/dotnet/maui` | MIT License |
+| **Python** | `3.10+` | Runtime server backend | `https://www.python.org` | PSF License (Open Source) |
+| **FastAPI** | `0.115.x` | REST API server, proxy aman API MAGMA, & *token caching* | `https://github.com/tiangolo/fastapi` | MIT License |
+| **Uvicorn** | `0.32.x` | ASGI web server untuk FastAPI | `https://github.com/encode/uvicorn` | BSD-3-Clause License |
+| **Shapely** | `2.0.x` | Mesin analisis geospasial & *maritime geofencing* | `https://github.com/shapely/shapely` | BSD-3-Clause License |
+| **HTTPX / Requests** | `0.27.x` | Klien HTTP asinkron ke API MAGMA ESDM | `https://github.com/encode/httpx` | BSD-3-Clause License |
+| **Leaflet.js** | `1.9.4` | Pustaka rendering peta interaktif sisi klien | `https://leafletjs.com` | BSD-2-Clause License |
+| **OpenStreetMap & Overpass** | `ODbL` | Basemap peta maritim & data spasial pelabuhan | `https://www.openstreetmap.org` | Open Database License (ODbL) |
+| **.NET 8 SDK & .NET MAUI** | `8.0` | Pembungkus aplikasi native Android (`.apk`) & izin GPS WebView | `https://github.com/dotnet/maui` | MIT License |
 | **Android Platform API** | `API 34` | Izin lokasi satelit (`ACCESS_FINE_LOCATION`) & WebView native | Android SDK (Google) | Apache-2.0 / Platform SDK |
 
 ---
@@ -71,14 +120,16 @@ SEGARANAV/
 │   ├── style.css            # Styling tema maritim responsif (Desktop & Mobile)
 │   ├── script.js            # Logika peta Leaflet, GPS, evaluasi rute, & API client
 │   ├── offline_guard.js     # Manajemen cache offline-first & alarm sirine/getar
-│   └── logo.png             # Identitas visual radar kompas SEGARA-NAV
+│   └── SegaraNav.png        # Identitas visual radar kompas SEGARA-NAV
 ├── mobile/
 │   ├── Platforms/Android/   # Konfigurasi AndroidManifest.xml & GeoWebChromeClient GPS
-│   ├── Resources/           # Ikon aplikasi & Splash Screen native Android
+│   ├── Resources/           # Ikon aplikasi, Splash Screen, & aset wwwroot Android
 │   └── SegaraNavMaui.csproj # Konfigurasi proyek .NET 8 MAUI Android
+├── releases/
+│   └── id.segaranav.app-Signed.apk  # Paket instalasi aplikasi Android siap uji
 ├── .env.example             # Template konfigurasi environment variable (tanpa kredensial)
 ├── .gitignore               # Perlindungan kredensial (.env) dan artefak build
-└── README.md
+└── README.md                # Dokumentasi utama & panduan lokasi berkas untuk juri
 
 ```
 
@@ -176,11 +227,11 @@ Sesuai Ketentuan Teknis Bagian 9 MAGMA API Hackathon 2026, tim mengungkapkan pen
 
 **Universitas Maritim Raja Ali Haji (UMRAH)**
 
-* **Arya Dwiputra Handika** (`2501020086`) 
-* **Adey Devana** (`2501020082`) 
-* **Rizqi Wijaya** (`2501020093`) 
-* **Oza Fahrurozi** (`2501020084`) 
+* **Arya Dwiputra Handika** (`2501020086`)
+* **Adey Devana** (`2501020082`)
+* **Rizqi Wijaya** (`2501020093`)
+* **Oza Fahrurozi** (`2501020084`)
 
 ```
 
-```
+---

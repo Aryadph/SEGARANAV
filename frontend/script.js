@@ -305,10 +305,9 @@ const map = L.map("map", {
   attributionControl: true
 }).setView([-6.1021, 105.4230], 10);
 
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 18,
-  maxNativeZoom: 15,
-  attribution: "Tiles &copy; Esri | Rute Laut &copy; OpenStreetMap Overpass | SEGARA-NAV",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Sumber Data: MAGMA Indonesia, PVMBG | SEGARA-NAV',
   className: "ocean-dark-tiles"
 }).addTo(map);
 
