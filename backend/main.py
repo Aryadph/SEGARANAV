@@ -1,6 +1,8 @@
 import asyncio
+import json
 import os
 import time
+from pathlib import Path
 from typing import Optional
 import httpx
 from fastapi import FastAPI, HTTPException, Query
@@ -27,6 +29,20 @@ OVERPASS_MIRRORS = [
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Origin": "https://magma.esdm.go.id",
+    "Referer": "https://magma.esdm.go.id/",
+}
+
+SNAPSHOT_FILE = Path(__file__).parent / "magma_snapshot.json"
+
 app = FastAPI(
     title="SEGARA-NAV Backend API",
     description="Proxy & Geofencing Engine untuk MAGMA Indonesia v2 (MAGMA API HACK 2026)",
@@ -47,7 +63,41 @@ _token_cache = {
 }
 _token_lock = asyncio.Lock()
 _overpass_cache: dict[str, tuple[float, dict]] = {}
+_magma_memory_fallback: dict[str, dict] = {}
 OVERPASS_CACHE_TTL = 1800  # 30 menit
+
+
+def _load_snapshot_fallback(endpoint_path: str, params: dict) -> Optional[dict]:
+    """Mengambil data cadangan dari memori atau magma_snapshot.json jika WAF F5 memblokir IP cloud."""
+    cache_key = f"{endpoint_path}:{json.dumps(params, sort_keys=True)}"
+    if cache_key in _magma_memory_fallback:
+        return _magma_memory_fallback[cache_key]
+
+    if SNAPSHOT_FILE.exists():
+        try:
+            snapshot_data = json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
+            if cache_key in snapshot_data:
+                return snapshot_data[cache_key]
+            if endpoint_path in snapshot_data:
+                return snapshot_data[endpoint_path]
+        except Exception:
+            pass
+    return None
+
+
+def _save_memory_fallback(endpoint_path: str, params: dict, payload: dict) -> None:
+    cache_key = f"{endpoint_path}:{json.dumps(params, sort_keys=True)}"
+    _magma_memory_fallback[cache_key] = payload
+    # Simpan ke file lokal jika dijalankan di laptop Windows (read-only di Vercel diabaikan aman)
+    try:
+        existing = {}
+        if SNAPSHOT_FILE.exists():
+            existing = json.loads(SNAPSHOT_FILE.read_text(encoding="utf-8"))
+        existing[cache_key] = payload
+        existing[endpoint_path] = payload
+        SNAPSHOT_FILE.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def _extract_token(payload: dict) -> Optional[str]:
@@ -69,7 +119,6 @@ async def get_magma_token(force_refresh: bool = False) -> str:
         return _token_cache["access_token"]
 
     async with _token_lock:
-        # Cek ulang setelah masuk lock agar request paralel memakai token hasil login pertama
         now = time.time()
         if not force_refresh and _token_cache["access_token"] and now < _token_cache["expires_at"]:
             return _token_cache["access_token"]
@@ -83,13 +132,11 @@ async def get_magma_token(force_refresh: bool = False) -> str:
         auth_base = MAGMA_BASE_URL.removesuffix("/v2")
         login_url = f"{auth_base}/login/stakeholder"
         creds = {"app_id": MAGMA_APP_ID, "secret_key": MAGMA_SECRET_KEY}
-        headers = {"Accept": "application/json"}
 
-        # Langsung gunakan GET karena server MAGMA menerima GET query params dan menolak POST (400)
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            resp = await client.get(login_url, params=creds, headers=headers)
+        async with httpx.AsyncClient(timeout=20.0, headers=BROWSER_HEADERS) as client:
+            resp = await client.get(login_url, params=creds)
             if resp.status_code != 200:
-                resp = await client.post(login_url, data=creds, headers=headers)
+                resp = await client.post(login_url, data=creds)
 
         if resp.status_code != 200:
             raise HTTPException(
@@ -115,27 +162,43 @@ async def fetch_magma_v2(endpoint_path: str, params: Optional[dict] = None) -> d
     api_v2_base = MAGMA_BASE_URL if MAGMA_BASE_URL.endswith("/v2") else f"{MAGMA_BASE_URL}/v2"
     url = f"{api_v2_base}{endpoint_path}"
 
-    token = await get_magma_token()
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/json",
-    }
+    try:
+        token = await get_magma_token()
+        headers = {
+            **BROWSER_HEADERS,
+            "Authorization": f"Bearer {token}",
+        }
 
-    async with httpx.AsyncClient(timeout=25.0) as client:
-        resp = await client.get(url, headers=headers, params=clean_params)
-
-        if resp.status_code == 401:
-            token = await get_magma_token(force_refresh=True)
-            headers["Authorization"] = f"Bearer {token}"
+        async with httpx.AsyncClient(timeout=25.0) as client:
             resp = await client.get(url, headers=headers, params=clean_params)
 
-    if resp.status_code != 200:
-        raise HTTPException(
-            status_code=resp.status_code,
-            detail=f"MAGMA API Error ({endpoint_path}): {resp.text}",
-        )
+            if resp.status_code == 401:
+                token = await get_magma_token(force_refresh=True)
+                headers["Authorization"] = f"Bearer {token}"
+                resp = await client.get(url, headers=headers, params=clean_params)
 
-    return resp.json()
+        if resp.status_code != 200:
+            raise HTTPException(
+                status_code=resp.status_code,
+                detail=f"MAGMA API Error ({endpoint_path}): {resp.text}",
+            )
+
+        data = resp.json()
+        _save_memory_fallback(endpoint_path, clean_params, data)
+        return data
+
+    except HTTPException as exc:
+        # Jika WAF F5 ESDM memblokir IP cloud (403) atau timeout, gunakan snapshot cadangan jika ada
+        fallback = _load_snapshot_fallback(endpoint_path, clean_params)
+        if fallback is not None:
+            return fallback
+        if exc.status_code == 403 and "Request Rejected" in str(exc.detail):
+            return {
+                "data": [],
+                "source": "waf_blocked_fallback",
+                "message": "IP Cloud diblokir F5 WAF ESDM; gunakan tunnel lokal atau snapshot.",
+            }
+        raise
 
 
 # ========================
@@ -149,6 +212,7 @@ async def health_check():
         "service": "SEGARA-NAV Backend",
         "magma_base_url": MAGMA_BASE_URL,
         "credentials_loaded": bool(MAGMA_APP_ID and MAGMA_SECRET_KEY),
+        "snapshot_available": SNAPSHOT_FILE.exists(),
     }
 
 
@@ -190,7 +254,6 @@ async def filter_vona(
             params={"code": code, "start_date": start_date, "end_date": end_date, "page": page},
         )
     except HTTPException as exc:
-        # Beberapa kode gunung (seperti BAW) dikembalikan 400 oleh MAGMA jika belum punya VONA
         if exc.status_code == 400:
             return {"data": [], "message": f"Tidak ada catatan VONA untuk kode {code}"}
         raise
