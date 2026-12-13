@@ -140,6 +140,31 @@
     </main>
   </div>
 
+  <!-- Popup Modal Alarm Darurat Zona Bahaya -->
+  <div id="alarmModal" role="alertdialog" aria-modal="true" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(5,11,24,0.84); backdrop-filter:blur(5px); align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#0f172a; border:2px solid #ef4444; border-radius:16px; max-width:360px; width:100%; padding:22px; text-align:center; box-shadow:0 0 36px rgba(239,68,68,0.6); color:#f8fafc;">
+      <div style="font-size:36px; margin-bottom:6px;">🚨</div>
+      <h3 style="margin:0 0 8px; color:#fca5a5; font-size:18px; letter-spacing:0.6px; font-weight:800;">PERINGATAN ZONA BAHAYA!</h3>
+      <p id="alarmModalText" style="margin:0 0 14px; font-size:13px; line-height:1.55; color:#e2e8f0;">
+        Kapal memasuki area rawan bencana vulkanik. Segera ubah haluan menjauhi zona bahaya!
+      </p>
+
+      <!-- Pemilih Nada Buzzer -->
+      <div style="margin-bottom:14px; text-align:left;">
+        <label for="alarmToneSelect" style="display:block; font-size:11px; color:#94a3b8; margin-bottom:4px;">Nada Alarm Maritim:</label>
+        <select id="alarmToneSelect" style="width:100%; padding:8px 10px; border-radius:8px; background:#1e293b; color:#f8fafc; border:1px solid #334155; font-size:12px;">
+          <option value="siren" selected>Sirine Darurat Maritim (Hi-Lo)</option>
+          <option value="foghorn">Klakson Kabut Kapal (Foghorn Berat)</option>
+          <option value="sonar">Buzzer Sonar Radar Cepat</option>
+        </select>
+      </div>
+
+      <button id="btnStopAlarm" type="button" style="width:100%; padding:13px 16px; border:none; border-radius:10px; background:#ef4444; color:#ffffff; font-weight:800; font-size:14px; cursor:pointer; letter-spacing:0.6px; box-shadow:0 4px 14px rgba(239,68,68,0.45);">
+        🔇 MATIKAN ALARM
+      </button>
+    </div>
+  </div>
+
   <!-- Template Kontrol Simulator -->
   <template id="simulatorControlsTemplate">
     <div>

@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://segaranav-api.vercel.app";
+const API_BASE_URL = "https://segaranav-api.vercel.app/api";
 
 // Dataset 3 Kategori Studi Kasus Gunung Api (Struktur Koridor + Fallback Offline)
 const VOLCANO_DATA = {
@@ -54,7 +54,7 @@ const VOLCANO_DATA = {
       },
       {
         id: "sebesi-cilegon",
-        name: "Jalur Logistik P. Sebesi – Cilegon",
+        name: "Jalur Logistik P. Sebesi - Cilegon",
         type: "Kapal Logistik Antar-Pulau (LineString)",
         geometryType: "Line",
         coords: [
@@ -314,6 +314,7 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const layerGroup = L.layerGroup().addTo(map);
 let vesselMarker = null;
 let intrusionTimer = null;
+let hasFetchedGpsOverpass = false;
 
 // ==========================================
 // PENARIKAN RUTE LAUT OTOMATIS (OVERPASS API)
@@ -416,26 +417,47 @@ async function syncWithMagmaBackend(volcanoKey) {
 
     if (!statusRes.ok && !vonaRes.ok) throw new Error("Backend tidak merespons");
 
-    let liveStatusItem = null;
+    let resolvedLevelFromStatus = null;
+    let rawStatusText = "";
+    let statusUpdatedAt = "";
+
     if (statusRes.ok) {
       const statusJson = await statusRes.json();
-      const list = Array.isArray(statusJson.data) ? statusJson.data : [];
-      liveStatusItem = list.find(
-        (item) => String(item.code || item.code_ga || "").toUpperCase() === volcano.magmaCode
-      );
+      const latestGroups = Array.isArray(statusJson.latest) ? statusJson.latest : [];
+      const targetClean = volcano.name.replace(/^G\.\s*/i, "").trim().toLowerCase();
+
+      for (const grp of latestGroups) {
+        const listGunung = Array.isArray(grp.daftar_gunungapi) ? grp.daftar_gunungapi : [];
+        const found = listGunung.some((gName) => {
+          const cleanItem = String(gName).trim().toLowerCase();
+          return cleanItem === targetClean || targetClean.includes(cleanItem) || cleanItem.includes(targetClean);
+        });
+        if (found) {
+          resolvedLevelFromStatus = Number(grp.level);
+          rawStatusText = grp.status || "";
+          statusUpdatedAt = statusJson.updated_at || "Live MAGMA API";
+          break;
+        }
+      }
     }
 
     let latestVona = null;
     if (vonaRes.ok) {
       const vonaJson = await vonaRes.json();
-      const vonaList = Array.isArray(vonaJson.data) ? vonaJson.data : [];
+      const vonaList = Array.isArray(vonaJson.data)
+        ? vonaJson.data
+        : Array.isArray(vonaJson.latest)
+        ? vonaJson.latest
+        : [];
       latestVona = vonaList[0] || null;
     }
 
-    if (liveStatusItem || latestVona) {
-      const rawStatusText = liveStatusItem?.status || liveStatusItem?.tingkat_aktivitas || "";
+    if (resolvedLevelFromStatus !== null || latestVona) {
       const rawCuCode = latestVona?.cu_code || "";
-      const resolvedLevel = parseMagmaLevel(rawStatusText, rawCuCode, volcano.defaultLevel);
+      const resolvedLevel =
+        resolvedLevelFromStatus !== null
+          ? resolvedLevelFromStatus
+          : parseMagmaLevel(rawStatusText, rawCuCode, volcano.defaultLevel);
       const resolvedDir = parseMagmaDirection(latestVona?.vch_other, volcano.defaultDir);
 
       let resolvedReach = volcano.defaultReach;
@@ -455,7 +477,7 @@ async function syncWithMagmaBackend(volcanoKey) {
       state.ashReach = resolvedReach;
       state.liveMagmaInfo = {
         cuCode: rawCuCode || LEVEL_META[resolvedLevel].vona,
-        issued: latestVona?.issued || liveStatusItem?.updated_at || "Live MAGMA API",
+        issued: latestVona?.issued || statusUpdatedAt || "Live MAGMA API",
         vchOther: latestVona?.vch_other || ""
       };
 
@@ -670,7 +692,10 @@ function updatePositionCheck(lat, lon, sourceLabel) {
 
   if (inKrb) {
     if (typeof SegaraOfflineGuard !== "undefined") {
-      SegaraOfflineGuard.triggerAlarm("DANGER");
+      SegaraOfflineGuard.triggerAlarm(
+        "DANGER",
+        `Kapal berjarak ${distKm.toFixed(1)} km dari kawah ${volcano.name} (di dalam radius KRB ${meta.krbKm.toFixed(1)} km). Segera menjauh menuju ${volcano.safeAnchorage.name}!`
+      );
     }
     badgeEl.className = "badge badge-danger";
     badgeEl.textContent =
@@ -678,12 +703,18 @@ function updatePositionCheck(lat, lon, sourceLabel) {
     coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>🚨 ALARM AKTIF! Segera menjauh keluar radius (${meta.krbKm.toFixed(1)} km) menuju <b>${volcano.safeAnchorage.name}</b>!`;
   } else if (inAsh) {
     if (typeof SegaraOfflineGuard !== "undefined") {
-      SegaraOfflineGuard.triggerAlarm("WARNING");
+      SegaraOfflineGuard.triggerAlarm(
+        "WARNING",
+        `Kapal berjarak ${distKm.toFixed(1)} km di dalam Sektor Abu VONA ${volcano.name}. Tutup intake mesin & nyalakan radar navigasi!`
+      );
     }
     badgeEl.className = "badge badge-warn";
     badgeEl.textContent = "WASPADA • DI DALAM SEKTOR ABU";
     coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Berada di jalur sebaran abu. Tutup intake mesin & kurangi kecepatan.`;
   } else {
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.stopAlarm(false);
+    }
     badgeEl.className = "badge badge-safe";
     badgeEl.textContent = "AMAN • DI LUAR ZONA BAHAYA";
     coordEl.innerHTML = `${sourceLabel}: <b>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</b><br>Posisi berada ${distKm.toFixed(1)} km dari kawah ${volcano.name}, di luar zona bahaya.`;
@@ -976,6 +1007,9 @@ document.querySelectorAll("[data-sim-reset]").forEach((btn) => {
       clearInterval(intrusionTimer);
       intrusionTimer = null;
     }
+    if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.stopAlarm(false);
+    }
     state.isSimulationOverride = false;
     state.activeReroutes.clear();
     syncWithMagmaBackend(state.volcanoId);
@@ -1000,6 +1034,7 @@ document.querySelectorAll("[data-sim-erupt]").forEach((btn) => {
 document.querySelectorAll("[data-sim-vessel-intrusion]").forEach((btn) => {
   btn.addEventListener("click", () => {
     if (typeof SegaraOfflineGuard !== "undefined") {
+      SegaraOfflineGuard.stopAlarm(false);
       SegaraOfflineGuard.unlockAudioContext();
       SegaraOfflineGuard.stopSatelliteTracking();
     }
@@ -1071,6 +1106,9 @@ document.getElementById("volcanoSelect").addEventListener("change", (e) => {
     clearInterval(intrusionTimer);
     intrusionTimer = null;
   }
+  if (typeof SegaraOfflineGuard !== "undefined") {
+    SegaraOfflineGuard.stopAlarm(false);
+  }
   state.volcanoId = e.target.value;
   const v = VOLCANO_DATA[state.volcanoId];
   state.level = v.defaultLevel;
@@ -1108,6 +1146,7 @@ document.getElementById("btnCheckGps").addEventListener("click", () => {
     clearInterval(intrusionTimer);
     intrusionTimer = null;
   }
+  hasFetchedGpsOverpass = false;
 
   if (typeof SegaraOfflineGuard !== "undefined") {
     SegaraOfflineGuard.startSatelliteTracking(
@@ -1133,7 +1172,11 @@ document.getElementById("btnCheckGps").addEventListener("click", () => {
 
         map.setView([lat, lon], 10);
         updatePositionCheck(lat, lon, "GPS Satelit Offline (Live)");
-        fetchOverpassCorridors(lat, lon, 55);
+
+        if (!hasFetchedGpsOverpass) {
+          hasFetchedGpsOverpass = true;
+          fetchOverpassCorridors(lat, lon, 55);
+        }
       },
       () => {
         const v = VOLCANO_DATA[state.volcanoId];
