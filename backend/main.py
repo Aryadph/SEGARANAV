@@ -299,8 +299,10 @@ async def filter_eruption_reports(
 
 @app.get("/overpass")
 @app.get("/maritime/overpass")
+@app.get("/routes/overpass")
 @app.get("/api/overpass")
 @app.get("/api/maritime/overpass")
+@app.get("/api/routes/overpass")
 async def get_maritime_overpass(
     lat: float = Query(..., description="Latitude pusat pencarian"),
     lon: float = Query(..., description="Longitude pusat pencarian"),
