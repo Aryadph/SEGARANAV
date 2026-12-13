@@ -1,0 +1,1724 @@
+{
+  "/volcano/list/status:{}": {
+    "url": "https://vsi.esdm.go.id",
+    "latest": [
+      {
+        "level": 1,
+        "status": "Level I (Normal)",
+        "jumlah": 42,
+        "daftar_gunungapi": [
+          "Agung",
+          "Ambang",
+          "Arjuno Welirang",
+          "Batur",
+          "Batutara",
+          "Bur Ni Telong",
+          "Ciremai",
+          "Colo",
+          "Dieng",
+          "Ebulobo",
+          "Egon",
+          "Galunggung",
+          "Gede",
+          "Guntur",
+          "Hobal",
+          "Ijen",
+          "Ile Werung",
+          "Ili Boleng",
+          "Inielika",
+          "Inierie",
+          "Kaba",
+          "Kelimutu",
+          "Kelud",
+          "Kie Besi",
+          "Lamongan",
+          "Lereboleng",
+          "Lewotobi Perempuan",
+          "Mahawu",
+          "Papandayan",
+          "Peut Sague",
+          "Rokatenda",
+          "Ruang",
+          "Salak",
+          "Seulawah Agam",
+          "Sirung",
+          "Sumbing",
+          "Sundoro",
+          "Talang",
+          "Tandikat",
+          "Tangkoko",
+          "Tangkuban Parahu",
+          "Wurlali"
+        ]
+      },
+      {
+        "level": 2,
+        "status": "Level II (Waspada)",
+        "jumlah": 24,
+        "daftar_gunungapi": [
+          "Anak Krakatau",
+          "Anak Ranakah",
+          "Banda Api",
+          "Bromo",
+          "Dempo",
+          "Dukono",
+          "Gamalama",
+          "Gamkonora",
+          "Ibu",
+          "Ili Lewotolok",
+          "Iya",
+          "Karangetang",
+          "Kerinci",
+          "Lewotobi Laki-laki",
+          "Lokon",
+          "Marapi",
+          "Raung",
+          "Rinjani",
+          "Sangeangapi",
+          "Sinabung",
+          "Slamet",
+          "Soputan",
+          "Sorikmarapi",
+          "Tambora"
+        ]
+      },
+      {
+        "level": 3,
+        "status": "Level III (Siaga)",
+        "jumlah": 3,
+        "daftar_gunungapi": [
+          "Awu",
+          "Merapi",
+          "Semeru"
+        ]
+      },
+      {
+        "level": 4,
+        "status": "Level IV (Awas)",
+        "jumlah": 0,
+        "daftar_gunungapi": []
+      }
+    ]
+  },
+  "/volcano/list/status": {
+    "url": "https://vsi.esdm.go.id",
+    "latest": [
+      {
+        "level": 1,
+        "status": "Level I (Normal)",
+        "jumlah": 42,
+        "daftar_gunungapi": [
+          "Agung",
+          "Ambang",
+          "Arjuno Welirang",
+          "Batur",
+          "Batutara",
+          "Bur Ni Telong",
+          "Ciremai",
+          "Colo",
+          "Dieng",
+          "Ebulobo",
+          "Egon",
+          "Galunggung",
+          "Gede",
+          "Guntur",
+          "Hobal",
+          "Ijen",
+          "Ile Werung",
+          "Ili Boleng",
+          "Inielika",
+          "Inierie",
+          "Kaba",
+          "Kelimutu",
+          "Kelud",
+          "Kie Besi",
+          "Lamongan",
+          "Lereboleng",
+          "Lewotobi Perempuan",
+          "Mahawu",
+          "Papandayan",
+          "Peut Sague",
+          "Rokatenda",
+          "Ruang",
+          "Salak",
+          "Seulawah Agam",
+          "Sirung",
+          "Sumbing",
+          "Sundoro",
+          "Talang",
+          "Tandikat",
+          "Tangkoko",
+          "Tangkuban Parahu",
+          "Wurlali"
+        ]
+      },
+      {
+        "level": 2,
+        "status": "Level II (Waspada)",
+        "jumlah": 24,
+        "daftar_gunungapi": [
+          "Anak Krakatau",
+          "Anak Ranakah",
+          "Banda Api",
+          "Bromo",
+          "Dempo",
+          "Dukono",
+          "Gamalama",
+          "Gamkonora",
+          "Ibu",
+          "Ili Lewotolok",
+          "Iya",
+          "Karangetang",
+          "Kerinci",
+          "Lewotobi Laki-laki",
+          "Lokon",
+          "Marapi",
+          "Raung",
+          "Rinjani",
+          "Sangeangapi",
+          "Sinabung",
+          "Slamet",
+          "Soputan",
+          "Sorikmarapi",
+          "Tambora"
+        ]
+      },
+      {
+        "level": 3,
+        "status": "Level III (Siaga)",
+        "jumlah": 3,
+        "daftar_gunungapi": [
+          "Awu",
+          "Merapi",
+          "Semeru"
+        ]
+      },
+      {
+        "level": 4,
+        "status": "Level IV (Awas)",
+        "jumlah": 0,
+        "daftar_gunungapi": []
+      }
+    ]
+  },
+  "/volcano/vona/latest:{}": {
+    "success": true,
+    "data": {
+      "uuid": "a89bbf5b-c5f3-42b3-bd84-e6bd29eb1cd7",
+      "noticenumber": "2026SMR2345",
+      "issued": "2026-12-13 07:56:00",
+      "issued_utc": "2026-12-13T00:56:00Z",
+      "code_id": "SMR",
+      "smithsonian_id": 263300,
+      "volcano": "Semeru",
+      "cu_code": "ORANGE",
+      "prev_code": "ORANGE",
+      "location": "S 08 deg 06 min 29 sec E 112 deg 55 min 12 sec",
+      "vas": "Eruption at 0056 UTC (0756 local).",
+      "vch_summit": 0.0,
+      "vch_asl": 0,
+      "vch_other": "",
+      "remarks": null,
+      "type": "REAL",
+      "sent": true,
+      "volcano_information": {
+        "code": "SMR",
+        "name": "Semeru",
+        "latitude": -8.108,
+        "longitude": 112.92,
+        "elevation": 3676.0
+      },
+      "description": "Eruption at 0056 UTC (0756 local). Ash-cloud is not observed. ",
+      "share": {
+        "url": "https://magma.esdm.go.id/volcano/vona/issued/a89bbf5b-c5f3-42b3-bd84-e6bd29eb1cd7/detail",
+        "description": "Eruption at 0056 UTC (0756 local). Ash-cloud is not observed. "
+      }
+    }
+  },
+  "/volcano/vona/latest": {
+    "success": true,
+    "data": {
+      "uuid": "a89bbf5b-c5f3-42b3-bd84-e6bd29eb1cd7",
+      "noticenumber": "2026SMR2345",
+      "issued": "2026-12-13 07:56:00",
+      "issued_utc": "2026-12-13T00:56:00Z",
+      "code_id": "SMR",
+      "smithsonian_id": 263300,
+      "volcano": "Semeru",
+      "cu_code": "ORANGE",
+      "prev_code": "ORANGE",
+      "location": "S 08 deg 06 min 29 sec E 112 deg 55 min 12 sec",
+      "vas": "Eruption at 0056 UTC (0756 local).",
+      "vch_summit": 0.0,
+      "vch_asl": 0,
+      "vch_other": "",
+      "remarks": null,
+      "type": "REAL",
+      "sent": true,
+      "volcano_information": {
+        "code": "SMR",
+        "name": "Semeru",
+        "latitude": -8.108,
+        "longitude": 112.92,
+        "elevation": 3676.0
+      },
+      "description": "Eruption at 0056 UTC (0756 local). Ash-cloud is not observed. ",
+      "share": {
+        "url": "https://magma.esdm.go.id/volcano/vona/issued/a89bbf5b-c5f3-42b3-bd84-e6bd29eb1cd7/detail",
+        "description": "Eruption at 0056 UTC (0756 local). Ash-cloud is not observed. "
+      }
+    }
+  },
+  "/volcano/vona/filter:{\"code\": \"KRA\", \"page\": 1}": {
+    "data": [
+      {
+        "uuid": "65fb1e0d-aa95-40d6-913f-e47a9a2c846b",
+        "noticenumber": "2026KRA041",
+        "issued": "2026-12-08 10:08:00",
+        "issued_utc": "2026-12-08T03:08:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "YELLOW",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Increasing in volcanic activity.",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": "The Volcano is Clearly visible to cloudy. No gas emission is observed. The Weather is cloudy with light to moderate winds from Southeast toward the Northwest",
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Increasing in volcanic activity. Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/65fb1e0d-aa95-40d6-913f-e47a9a2c846b/detail",
+          "description": "Increasing in volcanic activity. Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "08978c99-3e96-43b2-8dcf-85324895ed98",
+        "noticenumber": "2026KRA040",
+        "issued": "2026-11-03 00:00:00",
+        "issued_utc": "2026-11-02T17:00:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1700 UTC (0000 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1700 UTC (0000 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/08978c99-3e96-43b2-8dcf-85324895ed98/detail",
+          "description": "Eruption at 1700 UTC (0000 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "453d29d6-d246-42c1-9dea-4107fe0f0523",
+        "noticenumber": "2026KRA039",
+        "issued": "2026-10-31 19:15:00",
+        "issued_utc": "2026-10-31T12:15:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1215 UTC (1915 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1215 UTC (1915 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/453d29d6-d246-42c1-9dea-4107fe0f0523/detail",
+          "description": "Eruption at 1215 UTC (1915 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "da712ba4-6427-415d-b312-d5d2be53b6a6",
+        "noticenumber": "2026KRA038",
+        "issued": "2026-10-28 22:42:15",
+        "issued_utc": "2026-10-28T15:42:15Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1542 UTC (2242 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1542 UTC (2242 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/da712ba4-6427-415d-b312-d5d2be53b6a6/detail",
+          "description": "Eruption at 1542 UTC (2242 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "65d4a149-d131-4575-94cc-12e79a42b416",
+        "noticenumber": "2026KRA037",
+        "issued": "2026-10-21 11:45:00",
+        "issued_utc": "2026-10-21T04:45:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption with volcanic ash cloud at 0445 UTC (1145 local).",
+        "vch_summit": -343.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0445 UTC (1145 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/65d4a149-d131-4575-94cc-12e79a42b416/detail",
+          "description": "Eruption with volcanic ash cloud at 0445 UTC (1145 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "e2abf5ba-3ea1-4416-944d-63505098e41d",
+        "noticenumber": "2026KRA035",
+        "issued": "2026-10-20 06:41:00",
+        "issued_utc": "2026-10-19T23:41:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 2341 UTC (0641 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 2341 UTC (0641 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/e2abf5ba-3ea1-4416-944d-63505098e41d/detail",
+          "description": "Eruption at 2341 UTC (0641 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "9b16ca4e-a026-4a1b-8d48-3a08d3a9a8ae",
+        "noticenumber": "2026KRA036",
+        "issued": "2026-10-20 06:27:00",
+        "issued_utc": "2026-10-19T23:27:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 2327 UTC (0627 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 2327 UTC (0627 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/9b16ca4e-a026-4a1b-8d48-3a08d3a9a8ae/detail",
+          "description": "Eruption at 2327 UTC (0627 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "57aac3f5-d910-426f-bff7-c2fa914bbc14",
+        "noticenumber": "2026KRA034",
+        "issued": "2026-10-18 12:03:00",
+        "issued_utc": "2026-10-18T05:03:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption with volcanic ash cloud at 0503 UTC (1203 local).",
+        "vch_summit": -343.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to north.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0503 UTC (1203 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to north.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/57aac3f5-d910-426f-bff7-c2fa914bbc14/detail",
+          "description": "Eruption with volcanic ash cloud at 0503 UTC (1203 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to north."
+        }
+      },
+      {
+        "uuid": "b29276b3-e40c-4833-99e2-bd50c1feaf44",
+        "noticenumber": "2026KRA033",
+        "issued": "2026-10-18 11:58:00",
+        "issued_utc": "2026-10-18T04:58:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption with volcanic ash cloud at 0458 UTC (1158 local).",
+        "vch_summit": -343.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to north.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0458 UTC (1158 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to north.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/b29276b3-e40c-4833-99e2-bd50c1feaf44/detail",
+          "description": "Eruption with volcanic ash cloud at 0458 UTC (1158 local). Best estimate of ash-cloud top is around 2102 FT (657 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to north."
+        }
+      },
+      {
+        "uuid": "03bbc327-4e4e-4b87-b39d-b8c1e931a4b4",
+        "noticenumber": "2026KRA030",
+        "issued": "2026-10-17 02:44:00",
+        "issued_utc": "2026-10-16T19:44:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1944 UTC (0244 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1944 UTC (0244 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/03bbc327-4e4e-4b87-b39d-b8c1e931a4b4/detail",
+          "description": "Eruption at 1944 UTC (0244 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "783478ee-3472-4675-90d8-3600641f30a6",
+        "noticenumber": "2026KRA031",
+        "issued": "2026-10-17 01:31:05",
+        "issued_utc": "2026-10-16T18:31:05Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1831 UTC (0131 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1831 UTC (0131 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/783478ee-3472-4675-90d8-3600641f30a6/detail",
+          "description": "Eruption at 1831 UTC (0131 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "2135b89a-9249-4567-821d-28cbd77db3ed",
+        "noticenumber": "2026KRA032",
+        "issued": "2026-10-17 01:31:05",
+        "issued_utc": "2026-10-16T18:31:05Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1831 UTC (0131 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1831 UTC (0131 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/2135b89a-9249-4567-821d-28cbd77db3ed/detail",
+          "description": "Eruption at 1831 UTC (0131 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "897be691-13e3-461f-b510-d1eda2db7cfa",
+        "noticenumber": "2026KRA029",
+        "issued": "2026-10-09 18:44:00",
+        "issued_utc": "2026-10-09T11:44:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1144 UTC (1844 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1144 UTC (1844 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/897be691-13e3-461f-b510-d1eda2db7cfa/detail",
+          "description": "Eruption at 1144 UTC (1844 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "7a65d340-cb5e-4513-a1da-5f170af203dc",
+        "noticenumber": "2026KRA028",
+        "issued": "2026-10-05 20:25:00",
+        "issued_utc": "2026-10-05T13:25:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 1325 UTC (2025 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 1325 UTC (2025 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/7a65d340-cb5e-4513-a1da-5f170af203dc/detail",
+          "description": "Eruption at 1325 UTC (2025 local). Ash-cloud is not observed. "
+        }
+      },
+      {
+        "uuid": "ceb62900-292b-44cb-9325-a9ead09907b2",
+        "noticenumber": "2026KRA027",
+        "issued": "2026-09-08 11:34:00",
+        "issued_utc": "2026-09-08T04:34:00Z",
+        "code_id": "KRA",
+        "smithsonian_id": 262000,
+        "volcano": "Anak Krakatau",
+        "cu_code": "ORANGE",
+        "prev_code": "RED",
+        "location": "S 06 deg 06 min 07 sec E 105 deg 25 min 23 sec",
+        "vas": "Eruption at 0434 UTC (1134 local).",
+        "vch_summit": 0.0,
+        "vch_asl": 0,
+        "vch_other": "",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "KRA",
+          "name": "Anak Krakatau",
+          "latitude": -6.102,
+          "longitude": 105.423,
+          "elevation": 157.0
+        },
+        "description": "Eruption at 0434 UTC (1134 local). Ash-cloud is not observed. ",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/ceb62900-292b-44cb-9325-a9ead09907b2/detail",
+          "description": "Eruption at 0434 UTC (1134 local). Ash-cloud is not observed. "
+        }
+      }
+    ],
+    "links": {
+      "first": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=1",
+      "last": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=13",
+      "prev": null,
+      "next": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=2"
+    },
+    "meta": {
+      "from": 1,
+      "path": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter",
+      "to": 15,
+      "total": 188,
+      "current_page": 1,
+      "last_page": 13,
+      "per_page": 15
+    }
+  },
+  "/volcano/vona/filter": {
+    "data": [
+      {
+        "uuid": "6af65ab3-a833-4a77-ac82-868b388404ee",
+        "noticenumber": "2026LEW046",
+        "issued": "2026-10-08 05:01:00",
+        "issued_utc": "2026-10-07T21:01:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2101 UTC (0501 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2101 UTC (0501 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/6af65ab3-a833-4a77-ac82-868b388404ee/detail",
+          "description": "Eruption with volcanic ash cloud at 2101 UTC (0501 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "1f404a01-3524-4913-9277-254c8235ac5d",
+        "noticenumber": "2026LEW045",
+        "issued": "2026-09-21 12:24:03",
+        "issued_utc": "2026-09-21T04:24:03Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0424 UTC (1224 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0424 UTC (1224 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/1f404a01-3524-4913-9277-254c8235ac5d/detail",
+          "description": "Eruption with volcanic ash cloud at 0424 UTC (1224 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "78325bc9-2996-4942-b24d-4fb01e8ce0ee",
+        "noticenumber": "2026LEW044",
+        "issued": "2026-09-18 16:15:00",
+        "issued_utc": "2026-09-18T08:15:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0815 UTC (1615 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0815 UTC (1615 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/78325bc9-2996-4942-b24d-4fb01e8ce0ee/detail",
+          "description": "Eruption with volcanic ash cloud at 0815 UTC (1615 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "638e9a40-ff15-43c6-832b-32654f5df8cc",
+        "noticenumber": "2026LEW043",
+        "issued": "2026-09-16 13:14:31",
+        "issued_utc": "2026-09-16T05:14:31Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0514 UTC (1314 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0514 UTC (1314 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/638e9a40-ff15-43c6-832b-32654f5df8cc/detail",
+          "description": "Eruption with volcanic ash cloud at 0514 UTC (1314 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "027e8eb6-4cfd-4bf8-9d10-8e5b3c136961",
+        "noticenumber": "2026LEW042",
+        "issued": "2026-09-16 08:19:00",
+        "issued_utc": "2026-09-16T00:19:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0019 UTC (0819 local).",
+        "vch_summit": 1223.0,
+        "vch_asl": 200,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0019 UTC (0819 local). Best estimate of ash-cloud top is around 5194 FT (1623 M) above sea level or 640 FT (200 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/027e8eb6-4cfd-4bf8-9d10-8e5b3c136961/detail",
+          "description": "Eruption with volcanic ash cloud at 0019 UTC (0819 local). Best estimate of ash-cloud top is around 5194 FT (1623 M) above sea level or 640 FT (200 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "58f5d4b3-0f1e-4575-ab17-822a769bcac5",
+        "noticenumber": "2026LEW040",
+        "issued": "2026-09-11 13:21:00",
+        "issued_utc": "2026-09-11T05:21:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0521 UTC (1321 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0521 UTC (1321 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/58f5d4b3-0f1e-4575-ab17-822a769bcac5/detail",
+          "description": "Eruption with volcanic ash cloud at 0521 UTC (1321 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "d5689431-3504-4469-97df-5bef8bc76ebd",
+        "noticenumber": "2026LEW041",
+        "issued": "2026-09-11 13:20:00",
+        "issued_utc": "2026-09-11T05:20:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0520 UTC (1320 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0520 UTC (1320 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/d5689431-3504-4469-97df-5bef8bc76ebd/detail",
+          "description": "Eruption with volcanic ash cloud at 0520 UTC (1320 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "362224dd-6f4a-4d6c-989e-896ffabb6253",
+        "noticenumber": "2026LEW038",
+        "issued": "2026-09-08 06:43:20",
+        "issued_utc": "2026-09-07T22:43:20.267Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2243 UTC (0543 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": "The eruption is still ongoing, with relatively short intervals between eruptive events.",
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/362224dd-6f4a-4d6c-989e-896ffabb6253/detail",
+          "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "93984b6c-e928-432d-afc1-2d3ca8726e48",
+        "noticenumber": "2026LEW039",
+        "issued": "2026-09-08 06:43:20",
+        "issued_utc": "2026-09-07T22:43:20.267Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2243 UTC (0543 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": "The eruption is still ongoing, with relatively short intervals between eruptive events.",
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/93984b6c-e928-432d-afc1-2d3ca8726e48/detail",
+          "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "8ec35083-77e2-49f2-b341-3b1e396b0e23",
+        "noticenumber": "2026LEW037",
+        "issued": "2026-09-07 05:41:42",
+        "issued_utc": "2026-09-06T21:41:42Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2141 UTC (0541 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving from southeast to southwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2141 UTC (0541 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from southeast to southwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/8ec35083-77e2-49f2-b341-3b1e396b0e23/detail",
+          "description": "Eruption with volcanic ash cloud at 2141 UTC (0541 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from southeast to southwest."
+        }
+      },
+      {
+        "uuid": "93e5d6b0-0a63-4f3a-b58c-98e884c1b6ed",
+        "noticenumber": "2026LEW035",
+        "issued": "2026-09-02 14:56:00",
+        "issued_utc": "2026-09-02T06:56:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0656 UTC (1456 local).",
+        "vch_summit": 723.0,
+        "vch_asl": 700,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0656 UTC (1456 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/93e5d6b0-0a63-4f3a-b58c-98e884c1b6ed/detail",
+          "description": "Eruption with volcanic ash cloud at 0656 UTC (1456 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "d4747adc-1246-4e1b-a234-0fde8e966fad",
+        "noticenumber": "2026LEW034",
+        "issued": "2026-09-02 14:50:00",
+        "issued_utc": "2026-09-02T06:50:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0650 UTC (1450 local).",
+        "vch_summit": 723.0,
+        "vch_asl": 700,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0650 UTC (1450 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/d4747adc-1246-4e1b-a234-0fde8e966fad/detail",
+          "description": "Eruption with volcanic ash cloud at 0650 UTC (1450 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "86f2c9a8-aad8-42df-8f4a-2517616019d2",
+        "noticenumber": "2026LEW036",
+        "issued": "2026-09-02 07:33:31",
+        "issued_utc": "2026-09-01T23:33:31Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2333 UTC (0633 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving from west to southwest.",
+        "remarks": "Eruptive activity is ongoing, with eruptions occurring at relatively short intervals.",
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2333 UTC (0633 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to southwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/86f2c9a8-aad8-42df-8f4a-2517616019d2/detail",
+          "description": "Eruption with volcanic ash cloud at 2333 UTC (0633 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to southwest."
+        }
+      },
+      {
+        "uuid": "fcd22bab-85e8-4d7c-b055-ea844a34ce61",
+        "noticenumber": "2026LEW033",
+        "issued": "2026-09-02 07:13:56",
+        "issued_utc": "2026-09-01T23:13:56Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2313 UTC (0713 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2313 UTC (0713 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/fcd22bab-85e8-4d7c-b055-ea844a34ce61/detail",
+          "description": "Eruption with volcanic ash cloud at 2313 UTC (0713 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "5c21eade-11f7-47bb-8c8a-22e4d3e05dac",
+        "noticenumber": "2026LEW032",
+        "issued": "2026-09-02 06:13:56",
+        "issued_utc": "2026-09-01T22:13:56Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2213 UTC (0613 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2213 UTC (0613 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/5c21eade-11f7-47bb-8c8a-22e4d3e05dac/detail",
+          "description": "Eruption with volcanic ash cloud at 2213 UTC (0613 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      }
+    ],
+    "links": {
+      "first": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=1",
+      "last": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=15",
+      "prev": null,
+      "next": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=2"
+    },
+    "meta": {
+      "from": 1,
+      "path": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter",
+      "to": 15,
+      "total": 224,
+      "current_page": 1,
+      "last_page": 15,
+      "per_page": 15
+    }
+  },
+  "/volcano/vona/filter:{\"code\": \"LEW\", \"page\": 1}": {
+    "data": [
+      {
+        "uuid": "6af65ab3-a833-4a77-ac82-868b388404ee",
+        "noticenumber": "2026LEW046",
+        "issued": "2026-10-08 05:01:00",
+        "issued_utc": "2026-10-07T21:01:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2101 UTC (0501 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2101 UTC (0501 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/6af65ab3-a833-4a77-ac82-868b388404ee/detail",
+          "description": "Eruption with volcanic ash cloud at 2101 UTC (0501 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "1f404a01-3524-4913-9277-254c8235ac5d",
+        "noticenumber": "2026LEW045",
+        "issued": "2026-09-21 12:24:03",
+        "issued_utc": "2026-09-21T04:24:03Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0424 UTC (1224 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0424 UTC (1224 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/1f404a01-3524-4913-9277-254c8235ac5d/detail",
+          "description": "Eruption with volcanic ash cloud at 0424 UTC (1224 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "78325bc9-2996-4942-b24d-4fb01e8ce0ee",
+        "noticenumber": "2026LEW044",
+        "issued": "2026-09-18 16:15:00",
+        "issued_utc": "2026-09-18T08:15:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0815 UTC (1615 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0815 UTC (1615 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/78325bc9-2996-4942-b24d-4fb01e8ce0ee/detail",
+          "description": "Eruption with volcanic ash cloud at 0815 UTC (1615 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "638e9a40-ff15-43c6-832b-32654f5df8cc",
+        "noticenumber": "2026LEW043",
+        "issued": "2026-09-16 13:14:31",
+        "issued_utc": "2026-09-16T05:14:31Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0514 UTC (1314 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0514 UTC (1314 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/638e9a40-ff15-43c6-832b-32654f5df8cc/detail",
+          "description": "Eruption with volcanic ash cloud at 0514 UTC (1314 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "027e8eb6-4cfd-4bf8-9d10-8e5b3c136961",
+        "noticenumber": "2026LEW042",
+        "issued": "2026-09-16 08:19:00",
+        "issued_utc": "2026-09-16T00:19:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0019 UTC (0819 local).",
+        "vch_summit": 1223.0,
+        "vch_asl": 200,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0019 UTC (0819 local). Best estimate of ash-cloud top is around 5194 FT (1623 M) above sea level or 640 FT (200 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/027e8eb6-4cfd-4bf8-9d10-8e5b3c136961/detail",
+          "description": "Eruption with volcanic ash cloud at 0019 UTC (0819 local). Best estimate of ash-cloud top is around 5194 FT (1623 M) above sea level or 640 FT (200 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "58f5d4b3-0f1e-4575-ab17-822a769bcac5",
+        "noticenumber": "2026LEW040",
+        "issued": "2026-09-11 13:21:00",
+        "issued_utc": "2026-09-11T05:21:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0521 UTC (1321 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0521 UTC (1321 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/58f5d4b3-0f1e-4575-ab17-822a769bcac5/detail",
+          "description": "Eruption with volcanic ash cloud at 0521 UTC (1321 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "d5689431-3504-4469-97df-5bef8bc76ebd",
+        "noticenumber": "2026LEW041",
+        "issued": "2026-09-11 13:20:00",
+        "issued_utc": "2026-09-11T05:20:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0520 UTC (1320 local).",
+        "vch_summit": 923.0,
+        "vch_asl": 500,
+        "vch_other": "Ash cloud moving from west to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0520 UTC (1320 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/d5689431-3504-4469-97df-5bef8bc76ebd/detail",
+          "description": "Eruption with volcanic ash cloud at 0520 UTC (1320 local). Best estimate of ash-cloud top is around 6154 FT (1923 M) above sea level or 1600 FT (500 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to northwest."
+        }
+      },
+      {
+        "uuid": "362224dd-6f4a-4d6c-989e-896ffabb6253",
+        "noticenumber": "2026LEW038",
+        "issued": "2026-09-08 06:43:20",
+        "issued_utc": "2026-09-07T22:43:20.267Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2243 UTC (0543 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": "The eruption is still ongoing, with relatively short intervals between eruptive events.",
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/362224dd-6f4a-4d6c-989e-896ffabb6253/detail",
+          "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "93984b6c-e928-432d-afc1-2d3ca8726e48",
+        "noticenumber": "2026LEW039",
+        "issued": "2026-09-08 06:43:20",
+        "issued_utc": "2026-09-07T22:43:20.267Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2243 UTC (0543 local).",
+        "vch_summit": 623.0,
+        "vch_asl": 800,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": "The eruption is still ongoing, with relatively short intervals between eruptive events.",
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/93984b6c-e928-432d-afc1-2d3ca8726e48/detail",
+          "description": "Eruption with volcanic ash cloud at 2243 UTC (0543 local). Best estimate of ash-cloud top is around 7114 FT (2223 M) above sea level or 2560 FT (800 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "8ec35083-77e2-49f2-b341-3b1e396b0e23",
+        "noticenumber": "2026LEW037",
+        "issued": "2026-09-07 05:41:42",
+        "issued_utc": "2026-09-06T21:41:42Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2141 UTC (0541 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving from southeast to southwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2141 UTC (0541 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from southeast to southwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/8ec35083-77e2-49f2-b341-3b1e396b0e23/detail",
+          "description": "Eruption with volcanic ash cloud at 2141 UTC (0541 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from southeast to southwest."
+        }
+      },
+      {
+        "uuid": "93e5d6b0-0a63-4f3a-b58c-98e884c1b6ed",
+        "noticenumber": "2026LEW035",
+        "issued": "2026-09-02 14:56:00",
+        "issued_utc": "2026-09-02T06:56:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0656 UTC (1456 local).",
+        "vch_summit": 723.0,
+        "vch_asl": 700,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0656 UTC (1456 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/93e5d6b0-0a63-4f3a-b58c-98e884c1b6ed/detail",
+          "description": "Eruption with volcanic ash cloud at 0656 UTC (1456 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "d4747adc-1246-4e1b-a234-0fde8e966fad",
+        "noticenumber": "2026LEW034",
+        "issued": "2026-09-02 14:50:00",
+        "issued_utc": "2026-09-02T06:50:00Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 0650 UTC (1450 local).",
+        "vch_summit": 723.0,
+        "vch_asl": 700,
+        "vch_other": "Ash cloud moving to northwest.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 0650 UTC (1450 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/d4747adc-1246-4e1b-a234-0fde8e966fad/detail",
+          "description": "Eruption with volcanic ash cloud at 0650 UTC (1450 local). Best estimate of ash-cloud top is around 6794 FT (2123 M) above sea level or 2240 FT (700 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to northwest."
+        }
+      },
+      {
+        "uuid": "86f2c9a8-aad8-42df-8f4a-2517616019d2",
+        "noticenumber": "2026LEW036",
+        "issued": "2026-09-02 07:33:31",
+        "issued_utc": "2026-09-01T23:33:31Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2333 UTC (0633 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving from west to southwest.",
+        "remarks": "Eruptive activity is ongoing, with eruptions occurring at relatively short intervals.",
+        "type": "REAL",
+        "sent": true,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2333 UTC (0633 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to southwest.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/86f2c9a8-aad8-42df-8f4a-2517616019d2/detail",
+          "description": "Eruption with volcanic ash cloud at 2333 UTC (0633 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving from west to southwest."
+        }
+      },
+      {
+        "uuid": "fcd22bab-85e8-4d7c-b055-ea844a34ce61",
+        "noticenumber": "2026LEW033",
+        "issued": "2026-09-02 07:13:56",
+        "issued_utc": "2026-09-01T23:13:56Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2313 UTC (0713 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2313 UTC (0713 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/fcd22bab-85e8-4d7c-b055-ea844a34ce61/detail",
+          "description": "Eruption with volcanic ash cloud at 2313 UTC (0713 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      },
+      {
+        "uuid": "5c21eade-11f7-47bb-8c8a-22e4d3e05dac",
+        "noticenumber": "2026LEW032",
+        "issued": "2026-09-02 06:13:56",
+        "issued_utc": "2026-09-01T22:13:56Z",
+        "code_id": "LEW",
+        "smithsonian_id": 264230,
+        "volcano": "Ili Lewotolok",
+        "cu_code": "ORANGE",
+        "prev_code": "ORANGE",
+        "location": "S 08 deg 16 min 19 sec E 123 deg 30 min 18 sec",
+        "vas": "Eruption with volcanic ash cloud at 2213 UTC (0613 local).",
+        "vch_summit": 823.0,
+        "vch_asl": 600,
+        "vch_other": "Ash cloud moving to west.",
+        "remarks": null,
+        "type": "REAL",
+        "sent": false,
+        "volcano_information": {
+          "code": "LEW",
+          "name": "Ili Lewotolok",
+          "latitude": -8.272,
+          "longitude": 123.505,
+          "elevation": 1423.0
+        },
+        "description": "Eruption with volcanic ash cloud at 2213 UTC (0613 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west.",
+        "share": {
+          "url": "https://magma.esdm.go.id/volcano/vona/issued/5c21eade-11f7-47bb-8c8a-22e4d3e05dac/detail",
+          "description": "Eruption with volcanic ash cloud at 2213 UTC (0613 local). Best estimate of ash-cloud top is around 6474 FT (2023 M) above sea level or 1920 FT (600 M) above summit. May be higher than what can be observed clearly. Source of height data: ground observer. Ash cloud moving to west."
+        }
+      }
+    ],
+    "links": {
+      "first": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=1",
+      "last": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=15",
+      "prev": null,
+      "next": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter?page=2"
+    },
+    "meta": {
+      "from": 1,
+      "path": "https://vsi.esdm.go.id/data/api/v2/volcano/vona/filter",
+      "to": 15,
+      "total": 224,
+      "current_page": 1,
+      "last_page": 15,
+      "per_page": 15
+    }
+  }
+}
