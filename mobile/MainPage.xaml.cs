@@ -9,8 +9,6 @@ public partial class MainPage : ContentPage
 {
     public MainPage()
     {
-        InitializeComponent();
-
 #if ANDROID
         WebViewHandler.Mapper.AppendToMapping("EnableGeoLocation", (handler, view) =>
         {
@@ -21,6 +19,8 @@ public partial class MainPage : ContentPage
             handler.PlatformView.SetWebChromeClient(new GeoWebChromeClient());
         });
 #endif
+
+        InitializeComponent();
 
         Loaded += async (_, _) =>
         {
