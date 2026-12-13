@@ -198,5 +198,3 @@ Sesuai Ketentuan Teknis Bagian 9 MAGMA API Hackathon 2026, tim mengungkapkan pen
 * **Rizqi Wijaya** (`2501020093`)
 * **Oza Fahrurozi** (`2501020084`)
 
-```
-
