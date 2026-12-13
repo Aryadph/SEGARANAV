@@ -1,3 +1,4 @@
+import asyncio
 import os
 import time
 from typing import Optional
@@ -20,6 +21,12 @@ ALLOWED_ORIGINS = [
     if origin.strip()
 ]
 
+OVERPASS_MIRRORS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
+
 app = FastAPI(
     title="SEGARA-NAV Backend API",
     description="Proxy & Geofencing Engine untuk MAGMA Indonesia v2 (MAGMA API HACK 2026)",
@@ -38,6 +45,9 @@ _token_cache = {
     "access_token": None,
     "expires_at": 0.0,
 }
+_token_lock = asyncio.Lock()
+_overpass_cache: dict[str, tuple[float, dict]] = {}
+OVERPASS_CACHE_TTL = 1800  # 30 menit
 
 
 def _extract_token(payload: dict) -> Optional[str]:
@@ -58,44 +68,46 @@ async def get_magma_token(force_refresh: bool = False) -> str:
     if not force_refresh and _token_cache["access_token"] and now < _token_cache["expires_at"]:
         return _token_cache["access_token"]
 
-    if not MAGMA_APP_ID or not MAGMA_SECRET_KEY:
-        raise HTTPException(
-            status_code=500,
-            detail="MAGMA_APP_ID atau MAGMA_SECRET_KEY masih kosong di file backend/.env",
-        )
+    async with _token_lock:
+        # Cek ulang setelah masuk lock agar request paralel memakai token hasil login pertama
+        now = time.time()
+        if not force_refresh and _token_cache["access_token"] and now < _token_cache["expires_at"]:
+            return _token_cache["access_token"]
 
-    # Otomatis potong /v2 untuk endpoint login stakeholder
-    auth_base = MAGMA_BASE_URL.removesuffix("/v2")
-    login_url = f"{auth_base}/login/stakeholder"
-    creds = {"app_id": MAGMA_APP_ID, "secret_key": MAGMA_SECRET_KEY}
-    headers = {"Accept": "application/json"}
+        if not MAGMA_APP_ID or not MAGMA_SECRET_KEY:
+            raise HTTPException(
+                status_code=500,
+                detail="MAGMA_APP_ID atau MAGMA_SECRET_KEY masih kosong di Environment Variables",
+            )
 
-    async with httpx.AsyncClient(timeout=20.0) as client:
-        resp = await client.post(login_url, params=creds, headers=headers)
-        if resp.status_code in (401, 405, 422):
-            resp = await client.post(login_url, data=creds, headers=headers)
-        if resp.status_code != 200:
-            resp = await client.post(login_url, json=creds, headers=headers)
-        if resp.status_code != 200:
+        auth_base = MAGMA_BASE_URL.removesuffix("/v2")
+        login_url = f"{auth_base}/login/stakeholder"
+        creds = {"app_id": MAGMA_APP_ID, "secret_key": MAGMA_SECRET_KEY}
+        headers = {"Accept": "application/json"}
+
+        # Langsung gunakan GET karena server MAGMA menerima GET query params dan menolak POST (400)
+        async with httpx.AsyncClient(timeout=20.0) as client:
             resp = await client.get(login_url, params=creds, headers=headers)
+            if resp.status_code != 200:
+                resp = await client.post(login_url, data=creds, headers=headers)
 
-    if resp.status_code != 200:
-        raise HTTPException(
-            status_code=resp.status_code,
-            detail=f"Gagal login ke MAGMA API ({login_url}): {resp.text}",
-        )
+        if resp.status_code != 200:
+            raise HTTPException(
+                status_code=resp.status_code,
+                detail=f"Gagal login ke MAGMA API ({login_url}): {resp.text}",
+            )
 
-    body = resp.json()
-    token = _extract_token(body)
-    if not token:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Token tidak ditemukan di respons login MAGMA: {body}",
-        )
+        body = resp.json()
+        token = _extract_token(body)
+        if not token:
+            raise HTTPException(
+                status_code=500,
+                detail=f"Token tidak ditemukan di respons login MAGMA: {body}",
+            )
 
-    _token_cache["access_token"] = token
-    _token_cache["expires_at"] = now + MAGMA_TOKEN_TTL
-    return token
+        _token_cache["access_token"] = token
+        _token_cache["expires_at"] = now + MAGMA_TOKEN_TTL
+        return token
 
 
 async def fetch_magma_v2(endpoint_path: str, params: Optional[dict] = None) -> dict:
@@ -172,10 +184,16 @@ async def filter_vona(
     page: int = Query(1, ge=1),
 ):
     """Filter data VONA berdasarkan kode gunung dan rentang tanggal."""
-    return await fetch_magma_v2(
-        "/volcano/vona/filter",
-        params={"code": code, "start_date": start_date, "end_date": end_date, "page": page},
-    )
+    try:
+        return await fetch_magma_v2(
+            "/volcano/vona/filter",
+            params={"code": code, "start_date": start_date, "end_date": end_date, "page": page},
+        )
+    except HTTPException as exc:
+        # Beberapa kode gunung (seperti BAW) dikembalikan 400 oleh MAGMA jika belum punya VONA
+        if exc.status_code == 400:
+            return {"data": [], "message": f"Tidak ada catatan VONA untuk kode {code}"}
+        raise
 
 
 @app.get("/api/vona/{uuid}")
@@ -198,11 +216,67 @@ async def filter_eruption_reports(
     page: int = Query(1, ge=1),
 ):
     """Filter laporan letusan (VAR) berdasarkan kode gunung dan tanggal."""
-    return await fetch_magma_v2(
-        "/volcano/var/filter",
-        params={"code": code, "start_date": start_date, "end_date": end_date, "page": page},
-    )
-    
+    try:
+        return await fetch_magma_v2(
+            "/volcano/var/filter",
+            params={"code": code, "start_date": start_date, "end_date": end_date, "page": page},
+        )
+    except HTTPException as exc:
+        if exc.status_code == 400:
+            return {"data": [], "message": f"Tidak ada catatan VAR untuk kode {code}"}
+        raise
+
+
+@app.get("/api/overpass")
+@app.get("/api/maritime/overpass")
+async def get_maritime_overpass(
+    lat: float = Query(..., description="Latitude pusat pencarian"),
+    lon: float = Query(..., description="Longitude pusat pencarian"),
+    radius_km: float = Query(55.0, ge=1.0, le=150.0, description="Radius pencarian dalam km"),
+):
+    """Mengambil pelabuhan, dermaga, mercusuar, dan jalur feri dari Overpass API."""
+    cache_key = f"{round(lat, 3)}:{round(lon, 3)}:{round(radius_km, 1)}"
+    now = time.time()
+    if cache_key in _overpass_cache:
+        cached_at, cached_data = _overpass_cache[cache_key]
+        if now - cached_at < OVERPASS_CACHE_TTL:
+            return cached_data
+
+    radius_m = int(radius_km * 1000)
+    overpass_query = f"""
+    [out:json][timeout:15];
+    (
+      node["harbour"="yes"](around:{radius_m},{lat},{lon});
+      node["amenity"="ferry_terminal"](around:{radius_m},{lat},{lon});
+      node["man_made"~"pier|lighthouse"](around:{radius_m},{lat},{lon});
+      way["harbour"="yes"](around:{radius_m},{lat},{lon});
+      way["amenity"="ferry_terminal"](around:{radius_m},{lat},{lon});
+      way["route"="ferry"](around:{radius_m},{lat},{lon});
+    );
+    out center tags;
+    """
+
+    headers = {
+        "User-Agent": "SEGARA-NAV/1.0 (MAGMA-API-HACK-2026)",
+        "Content-Type": "application/x-www-form-urlencoded",
+    }
+
+    last_error = "Semua server Overpass tidak merespons"
+    async with httpx.AsyncClient(timeout=18.0) as client:
+        for mirror_url in OVERPASS_MIRRORS:
+            try:
+                resp = await client.post(mirror_url, data={"data": overpass_query}, headers=headers)
+                if resp.status_code == 200:
+                    payload = resp.json()
+                    _overpass_cache[cache_key] = (now, payload)
+                    return payload
+                last_error = f"HTTP {resp.status_code} dari {mirror_url}"
+            except Exception as err:
+                last_error = str(err)
+
+    raise HTTPException(status_code=502, detail=f"Gagal mengambil data Overpass: {last_error}")
+
+
 class GeofenceRequest(BaseModel):
     volcano_lat: float
     volcano_lon: float
@@ -212,6 +286,7 @@ class GeofenceRequest(BaseModel):
     ship_lat: Optional[float] = None
     ship_lon: Optional[float] = None
     corridors: Optional[list[dict]] = None
+
 
 @app.post("/api/geofence/evaluate")
 async def evaluate_maritime_geofence(payload: GeofenceRequest):
