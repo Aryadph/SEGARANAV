@@ -15,7 +15,7 @@ Seluruh komponen dan materi pendukung pengumpulan **SEGARA-NAV** terintegrasi di
 | No | Bahan Pengumpulan | Lokasi / Tautan Akses | Keterangan |
 | :---: | :--- | :--- | :--- |
 | **1** | **Aplikasi Web Live (HTTPS)** | [Buka Aplikasi Web SEGARA-NAV](https://aryadph.github.io/SEGARANAV) | Antarmuka peta maritim HTTPS yang terhubung ke backend REST API FastAPI di Vercel. |
-| **2** | **Video Demonstrasi Singkat** | [Tonton Video Demo SEGARA-NAV](https://LINK_VIDEO_DEMO_KAMU) | Video panduan singkat (±2–3 menit) mencakup pemantauan MAGMA, *rerouting*, alarm bahaya, & mode *offline*. |
+| **2** | **Video Demonstrasi Singkat** | [Tonton Video Demo SEGARA-NAV](https://youtu.be/5ImPA-DdLvw) | Video panduan singkat (±2–3 menit) mencakup pemantauan MAGMA, *rerouting*, alarm bahaya, & mode *offline*. |
 | **3** | **Aplikasi Native Android (`.apk`)** | [Unduh `id.segaranav.app-Signed.apk` (GitHub Releases)](https://github.com/Aryadph/SEGARANAV/releases/latest) | Paket instalasi Android (.NET 8 MAUI) siap pasang dengan akses GPS satelit native. |
 | **4** | **Dokumentasi Singkat Aplikasi** | Bagian **Tentang Proyek** & **Fitur Utama** di bawah | Penjelasan masalah, solusi arsitektur *offline-first*, dan alur kerja sistem. |
 | **5** | **Daftar Komponen & Dependensi** | Bagian **Arsitektur & Komponen Perangkat Lunak** di bawah | Rincian seluruh *library open-source*, versi, sumber resmi, serta jenis lisensi. |
