@@ -88,7 +88,6 @@ def _load_snapshot_fallback(endpoint_path: str, params: dict) -> Optional[dict]:
 def _save_memory_fallback(endpoint_path: str, params: dict, payload: dict) -> None:
     cache_key = f"{endpoint_path}:{json.dumps(params, sort_keys=True)}"
     _magma_memory_fallback[cache_key] = payload
-    # Simpan ke file lokal jika dijalankan di laptop Windows (read-only di Vercel diabaikan aman)
     try:
         existing = {}
         if SNAPSHOT_FILE.exists():
@@ -188,7 +187,6 @@ async def fetch_magma_v2(endpoint_path: str, params: Optional[dict] = None) -> d
         return data
 
     except HTTPException as exc:
-        # Jika WAF F5 ESDM memblokir IP cloud (403) atau timeout, gunakan snapshot cadangan jika ada
         fallback = _load_snapshot_fallback(endpoint_path, clean_params)
         if fallback is not None:
             return fallback
@@ -196,7 +194,7 @@ async def fetch_magma_v2(endpoint_path: str, params: Optional[dict] = None) -> d
             return {
                 "data": [],
                 "source": "waf_blocked_fallback",
-                "message": "IP Cloud diblokir F5 WAF ESDM; gunakan tunnel lokal atau snapshot.",
+                "message": "IP Cloud diblokir F5 WAF ESDM; gunakan snapshot lokal.",
             }
         raise
 
@@ -205,6 +203,7 @@ async def fetch_magma_v2(endpoint_path: str, params: Optional[dict] = None) -> d
 # ENDPOINT SEGARA-NAV
 # ========================
 
+@app.get("/")
 @app.get("/api/health")
 async def health_check():
     return {
@@ -216,30 +215,35 @@ async def health_check():
     }
 
 
+@app.get("/volcanoes")
 @app.get("/api/volcanoes")
 async def get_volcano_list():
     """Daftar seluruh gunung api di Indonesia."""
     return await fetch_magma_v2("/volcano/list")
 
 
+@app.get("/volcanoes/status")
 @app.get("/api/volcanoes/status")
 async def get_volcano_status():
     """Daftar gunung api beserta tingkat aktivitas (Level I - IV)."""
     return await fetch_magma_v2("/volcano/list/status")
 
 
+@app.get("/vona")
 @app.get("/api/vona")
 async def get_vona_list(page: int = Query(1, ge=1)):
     """Daftar riwayat VONA."""
     return await fetch_magma_v2("/volcano/vona", params={"page": page})
 
 
+@app.get("/vona/latest")
 @app.get("/api/vona/latest")
 async def get_vona_latest():
     """Data VONA paling terkini."""
     return await fetch_magma_v2("/volcano/vona/latest")
 
 
+@app.get("/vona/filter")
 @app.get("/api/vona/filter")
 async def filter_vona(
     code: Optional[str] = Query(None, description="Kode gunung api, misal: KRA, SMR"),
@@ -259,18 +263,21 @@ async def filter_vona(
         raise
 
 
+@app.get("/vona/{uuid}")
 @app.get("/api/vona/{uuid}")
 async def get_vona_detail(uuid: str):
     """Detail VONA berdasarkan UUID."""
     return await fetch_magma_v2(f"/volcano/vona/{uuid}")
 
 
+@app.get("/var")
 @app.get("/api/var")
 async def get_eruption_reports(page: int = Query(1, ge=1)):
     """Daftar laporan aktivitas / letusan (VAR)."""
     return await fetch_magma_v2("/volcano/var", params={"page": page})
 
 
+@app.get("/var/filter")
 @app.get("/api/var/filter")
 async def filter_eruption_reports(
     code: Optional[str] = Query(None, description="Kode gunung api, misal: KRA, SMR"),
@@ -290,6 +297,8 @@ async def filter_eruption_reports(
         raise
 
 
+@app.get("/overpass")
+@app.get("/maritime/overpass")
 @app.get("/api/overpass")
 @app.get("/api/maritime/overpass")
 async def get_maritime_overpass(
@@ -351,6 +360,7 @@ class GeofenceRequest(BaseModel):
     corridors: Optional[list[dict]] = None
 
 
+@app.post("/geofence/evaluate")
 @app.post("/api/geofence/evaluate")
 async def evaluate_maritime_geofence(payload: GeofenceRequest):
     """Menghitung poligon KRB & sektor abu VONA serta mengecek keamanan kapal/koridor laut."""
